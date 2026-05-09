@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pasta a la Carbonara | Ximkha</title>
+    <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+    <!-- Navbar -->
+    <header>
+        <nav class="barra-navegacion">
+            <ul class="menu izquierda">
+                <li class="dropdown">
+                    <a href="recetas.html">Recetas</a>
+                    <ul class="submenu">
+                        <li class="dropdown-sub ingrediente">
+                            <a href="#">Ingredientes</a>
+                            <ul class="submenu-sub">
+                                <li><a href="#">Carnes</a></li>
+                                <li><a href="#">Pasta</a></li>
+                                <li><a href="#">Pescado</a></li>
+                                <li><a href="#">Pollo</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-sub horario">
+                            <a href="#">Por horario</a>
+                            <ul class="submenu-sub">
+                                <li><a href="#">Desayuno</a></li>
+                                <li><a href="#">Comida</a></li>
+                                <li><a href="#">Cena</a></li>
+                            </ul>
+                        </li>
+                        <li class="saludable"><a href="#">Recetas saludables</a></li>
+                        <li class="plato-fuerte"><a href="#">Plato fuerte</a></li>
+                        <li class="dropdown-sub postres">
+                            <a href="#">Postres</a>
+                            <ul class="submenu-sub">
+                                <li><a href="#">Caliente</a></li>
+                                <li><a href="#">Frío</a></li>
+                                <li><a href="#">Sin horno</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-sub bebidas">
+                            <a href="#">Bebidas</a>
+                            <ul class="submenu-sub">
+                                <li><a href="#">Calientes</a></li>
+                                <li><a href="#">Frías</a></li>
+                            </ul>
+                        </li>
+                        <li class="botanas"><a href="#">Botanas</a></li>
+                    </ul>
+                </li>
+                <li><a href="consejos.html">Consejos</a></li>
+            </ul>
+
+            <a href="index.html" class="logo">Ximkha</a>
+
+            <ul class="menu derecha">
+                <li><a href="favoritos.html" class="icono" title="Favoritos">❤️</a></li>
+                <li><a href="usuario.html" class="icono" title="Usuario">👤</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Contenido de la receta -->
+    <main class="contenido-receta">
+        <div class="breadcrumb">
+            <a href="index.html">Inicio</a> / <a href="recetas.html">Recetas</a> / <a href="#">Saludables</a> / <span>Pasta a la Carbonara</span>
+        </div>
+
+        <div class="contenedor-receta">
+            <!-- Sección superior con imagen y datos básicos -->
+            <div class="header-receta">
+                <div class="imagen-receta">
+                    <img src="https://via.placeholder.com/600x400" alt="Ensalada Mediterránea" />
+                </div>
+                <div class="info-basica">
+                    <h1>Pasta a la Carbonara</h1>
+                    <div class="datos-receta">
+                        <div class="dato">
+                            <span class="icono-dato">⏱️</span>
+                            <span>40 min</span>
+                        </div>
+                        <div class="dato">
+                            <span class="icono-dato">📊</span>
+                            <span>Fácil</span>
+                        </div>
+                        <div class="dato">
+                            <span class="icono-dato">👥</span>
+                            <span>6 personas</span>
+                        </div>
+                        <button class="btn-favorito-grande" data-receta="pasta-carbonara">❤️</button>
+                    </div>
+                    
+                    <div class="descripcion">
+                        <h3>Descripción</h3>
+                        <p>Una pasta italiana de spaghetti con un toque mexicano nutritiva y deliciosa.</p>
+                    </div>
+
+                    <div class="tabla-nutricional">
+                        <h3>Información Nutricional</h3>
+                        <div class="valores-nutricionales">
+                            <div class="valor-nutricional">
+                                <span class="numero">620</span>
+                                <span class="unidad">kcal</span>
+                            </div>
+                            <div class="valor-nutricional">
+                                <span class="numero">24g</span>
+                                <span class="unidad">grasas</span>
+                            </div>
+                            <div class="valor-nutricional">
+                                <span class="numero">24g</span>
+                                <span class="unidad">proteína</span>
+                            </div>
+                            <div class="valor-nutricional">
+                                <span class="numero">54g</span>
+                                <span class="unidad">carbohidratos</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección inferior con ingredientes y pasos -->
+            <div class="contenido-receta-detalle">
+                <div class="ingredientes">
+                    <h2>Ingredientes</h2>
+                    <ul class="lista-ingredientes">
+                        <li>500 g de pasta (spaghetti o rigatoni)</li>
+                        <li>200 g de guanciale (o panceta si no consigues guanciale)</li>
+                        <li>5 yemas de huevo</li>
+                        <li>1 huevo entero</li>
+                        <li>100 g de queso parmesano</li>
+                        <li>Pimienta negra recién molida</li>
+                        <li>Sal (solo para el agua)</li>
+                    </ul>
+                </div>
+
+                <div class="pasos">
+                    <h2>Pasos</h2>
+                    <ol class="lista-pasos">
+                        <li>Cuece la pasta al dente en agua con sal.</li>
+                        <li>Mientras tanto, en un sartén sin aceite, fríe el guanciale cortado en tiras hasta que esté dorado y crujiente. Reserva el aceite que suelta.</li>
+                        <li>Bate las yemas más huevo entero con el queso rallado y abundante pimienta negra.</li>
+                        <li>Escurre la pasta (reserva un poco de agua de cocción), mézclala con el guanciale caliente y retira del fuego.</li>
+                        <li>Agrega la mezcla de huevo y queso fuera del fuego, mezclando bien para que se forme una salsa cremosa (sin que se cocine como huevo revuelto). Agrega un poco del agua de cocción si hace falta.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="consejos">
+                <h3>Consejos</h3>
+                <p>Recuerda no usar cremas ya que la auténtica carbonara no lleva crema; la textura cremosa se logra con las yemas, el queso y el agua de cocción. Al mezclar la pasta con la mezcla de huevo y queso, hazlo fuera del fuego para evitar que se cuaje como huevo revuelto. Pasta al dente siempre: sácala 1 minuto antes de lo que dice el paquete y termina con el calor residual.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Ximkha - Vida saludable</p>
+    </footer>
+
+        <script src="favoritos.js"></script>
+
+</body>
+</html>

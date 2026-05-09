@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Consejos de Cocina | Ximkha</title>
+    <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+    <script src="favoritos.js"></script>
+    <!-- Navbar -->
+    <header>
+        <nav class="barra-navegacion">
+            <ul class="menu izquierda">
+                <li class="dropdown">
+                    <a href="recetas.html">Recetas</a>
+                    <ul class="submenu">
+                        <li class="dropdown-sub ingrediente">
+                            <a href="#">Ingredientes</a>
+                            <ul class="submenu-sub">
+                                <li><a href="#">Carnes</a></li>
+                                <li><a href="#">Pasta</a></li>
+                                <li><a href="#">Pescado</a></li>
+                                <li><a href="#">Pollo</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-sub horario">
+                            <a href="#">Por horario</a>
+                            <ul class="submenu-sub">
+                                <li><a href="#">Desayuno</a></li>
+                                <li><a href="#">Comida</a></li>
+                                <li><a href="#">Cena</a></li>
+                            </ul>
+                        </li>
+                        <li class="saludable"><a href="#">Recetas saludables</a></li>
+                        <li class="plato-fuerte"><a href="#">Plato fuerte</a></li>
+                        <li class="dropdown-sub postres">
+                            <a href="#">Postres</a>
+                            <ul class="submenu-sub">
+                                <li><a href="#">Caliente</a></li>
+                                <li><a href="#">Frío</a></li>
+                                <li><a href="#">Sin horno</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-sub bebidas">
+                            <a href="#">Bebidas</a>
+                            <ul class="submenu-sub">
+                                <li><a href="#">Calientes</a></li>
+                                <li><a href="#">Frías</a></li>
+                            </ul>
+                        </li>
+                        <li class="botanas"><a href="#">Botanas</a></li>
+                    </ul>
+                </li>
+                <li><a href="consejos.html">Consejos</a></li>
+            </ul>
+
+            <a href="index.html" class="logo">Ximkha</a>
+
+            <ul class="menu derecha">
+                <li><a href="favoritos.html" class="icono" title="Favoritos">❤️</a></li>
+                <li><a href="usuario.html" class="icono" title="Usuario">👤</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Contenido de consejos -->
+    <main class="seccion-consejos">
+        <div class="breadcrumb">
+            <a href="index.html">Inicio</a> / <span>Consejos</span>
+        </div>
+
+        <div class="header-consejos">
+            <h2>Consejos de Cocina</h2>
+            <p class="subtitulo-consejos">Tips y trucos para cocinar como un profesional</p>
+        </div>
+
+        <div class="contenedor-consejos">
+            <!-- Categorías de consejos -->
+            <div class="categorias-consejos">
+                <button class="btn-categoria activo" data-categoria="todos">Todos</button>
+                <button class="btn-categoria" data-categoria="basicos">Básicos</button>
+                <button class="btn-categoria" data-categoria="ingredientes">Ingredientes</button>
+                <button class="btn-categoria" data-categoria="tecnicas">Técnicas</button>
+                <button class="btn-categoria" data-categoria="almacenamiento">Almacenamiento</button>
+            </div>
+
+            <!-- Grid de consejos -->
+            <div class="grid-consejos">
+                <!-- Consejos básicos -->
+                <article class="tarjeta-consejo" data-categoria="basicos">
+                    <div class="icono-consejo">🔪</div>
+                    <h3>Mantén tus cuchillos afilados</h3>
+                    <p>Un cuchillo afilado es más seguro y eficiente que uno desafilado. Córtate menos dedos y corta más rápido manteniendo tus herramientas en buen estado.</p>
+                    <div class="dificultad basico">Básico</div>
+                </article>
+
+                <article class="tarjeta-consejo" data-categoria="basicos">
+                    <div class="icono-consejo">🧂</div>
+                    <h3>Sal durante el proceso</h3>
+                    <p>No esperes al final para sazonar. Agrega sal durante la cocción para que los sabores se desarrollen mejor y penetren en los ingredientes.</p>
+                    <div class="dificultad basico">Básico</div>
+                </article>
+
+                <article class="tarjeta-consejo" data-categoria="basicos">
+                    <div class="icono-consejo">🔥</div>
+                    <h3>Precalienta siempre</h3>
+                    <p>Ya sea horno, sartén o plancha, precalentar es crucial para obtener los mejores resultados. Una superficie caliente sella mejor los alimentos.</p>
+                    <div class="dificultad basico">Básico</div>
+                </article>
+
+                <!-- Consejos de ingredientes -->
+                <article class="tarjeta-consejo" data-categoria="ingredientes">
+                    <div class="icono-consejo">🧄</div>
+                    <h3>Ajo sin olor en las manos</h3>
+                    <p>Frota tus manos con una cuchara de acero inoxidable bajo agua fría después de cortar ajo. El metal neutraliza los compuestos que causan el olor.</p>
+                    <div class="dificultad intermedio">Intermedio</div>
+                </article>
+
+                <article class="tarjeta-consejo" data-categoria="ingredientes">
+                    <div class="icono-consejo">🍋</div>
+                    <h3>Más jugo de limón</h3>
+                    <p>Rueda el limón sobre una superficie dura presionando antes de cortarlo, o mételo 15 segundos al microondas. Obtendrás el doble de jugo.</p>
+                    <div class="dificultad basico">Básico</div>
+                </article>
+
+                <article class="tarjeta-consejo" data-categoria="ingredientes">
+                    <div class="icono-consejo">🥬</div>
+                    <h3>Verduras más crujientes</h3>
+                    <p>Remoja las verduras en agua con hielo durante 15 minutos antes de cocinarlas. Esto las revitaliza y las hace más crujientes.</p>
+                    <div class="dificultad basico">Básico</div>
+                </article>
+
+                <!-- Consejos de técnicas -->
+                <article class="tarjeta-consejo" data-categoria="tecnicas">
+                    <div class="icono-consejo">🍳</div>
+                    <h3>Huevos perfectos</h3>
+                    <p>Para huevos revueltos cremosos, cocina a fuego bajo y remueve constantemente. Retira del fuego antes de que estén listos, seguirán cocinándose.</p>
+                    <div class="dificultad intermedio">Intermedio</div>
+                </article>
+
+                <article class="tarjeta-consejo" data-categoria="tecnicas">
+                    <div class="icono-consejo">🥩</div>
+                    <h3>Carne más jugosa</h3>
+                    <p>Deja reposar la carne 5-10 minutos después de cocinarla. Esto permite que los jugos se redistribuyan y quede más tierna.</p>
+                    <div class="dificultad intermedio">Intermedio</div>
+                </article>
+
+                <article class="tarjeta-consejo" data-categoria="tecnicas">
+                    <div class="icono-consejo">🍝</div>
+                    <h3>Pasta al dente</h3>
+                    <p>Cocina la pasta 1-2 minutos menos de lo indicado en el paquete. Termina la cocción en la salsa para que absorba mejor los sabores.</p>
+                    <div class="dificultad intermedio">Intermedio</div>
+                </article>
+
+                <!-- Consejos de almacenamiento -->
+                <article class="tarjeta-consejo" data-categoria="almacenamiento">
+                    <div class="icono-consejo">🥑</div>
+                    <h3>Aguacates maduros</h3>
+                    <p>Para acelerar la maduración, guarda los aguacates en una bolsa de papel con una manzana. El etileno de la manzana los madurará más rápido.</p>
+                    <div class="dificultad basico">Básico</div>
+                </article>
+
+                <article class="tarjeta-consejo" data-categoria="almacenamiento">
+                    <div class="icono-consejo">🌿</div>
+                    <h3>Hierbas frescas por más tiempo</h3>
+                    <p>Trata las hierbas como flores: córtales el tallo y ponlas en agua. Cúbrelas con una bolsa plástica y refrigera.</p>
+                    <div class="dificultad basico">Básico</div>
+                </article>
+
+                <article class="tarjeta-consejo" data-categoria="almacenamiento">
+                    <div class="icono-consejo">🍞</div>
+                    <h3>Pan fresco por más días</h3>
+                    <p>Guarda el pan en el congelador, no en el refrigerador. El frío lo endurece más rápido, mientras que congelado se mantiene fresco.</p>
+                    <div class="dificultad basico">Básico</div>
+                </article>
+            </div>
+        </div>
+
+        <!-- Sección de consejo del día -->
+        <div class="consejo-destacado">
+            <h3>💡 Consejo del día</h3>
+            <div class="consejo-dia">
+                <h4>Mis en place - La clave del éxito</h4>
+                <p>Antes de empezar a cocinar, prepara todos tus ingredientes: lávalos, córtalos y mídelos. Esta técnica francesa llamada "mis en place" (poner en su lugar) te ahorrará tiempo y estrés durante la cocción.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Ximkha - Vida saludable</p>
+    </footer>
+
+    <script>
+        // Funcionalidad para filtrar consejos por categoría
+        document.addEventListener('DOMContentLoaded', function() {
+            const botonesCategorias = document.querySelectorAll('.btn-categoria');
+            const consejos = document.querySelectorAll('.tarjeta-consejo');
+
+            botonesCategorias.forEach(boton => {
+                boton.addEventListener('click', function() {
+                    const categoria = this.dataset.categoria;
+                    
+                    // Actualizar botones activos
+                    botonesCategorias.forEach(btn => btn.classList.remove('activo'));
+                    this.classList.add('activo');
+                    
+                    // Filtrar consejos
+                    consejos.forEach(consejo => {
+                        if (categoria === 'todos' || consejo.dataset.categoria === categoria) {
+                            consejo.style.display = 'block';
+                            consejo.style.animation = 'fadeIn 0.5s ease-in-out';
+                        } else {
+                            consejo.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+
+    <script src="favoritos.js"></script>
+
+</body>
+</html>
