@@ -7,114 +7,162 @@
     <link rel="stylesheet" href="estilos.css" />
 </head>
 <body>
-    <!-- Navbar -->
-    <header>
-        <nav class="barra-navegacion">
-            <ul class="menu izquierda">
-                <li class="dropdown">
-                    <a href="recetas.html">Recetas</a>
-                    <ul class="submenu">
-                        <li class="dropdown-sub ingrediente">
-                            <a href="#">Ingredientes</a>
-                            <ul class="submenu-sub">
-                                <li><a href="#">Carnes</a></li>
-                                <li><a href="#">Pasta</a></li>
-                                <li><a href="#">Pescado</a></li>
-                                <li><a href="#">Pollo</a></li>
-                            </ul>
-                        </li>
-                        <li class="dropdown-sub horario">
-                            <a href="#">Por horario</a>
-                            <ul class="submenu-sub">
-                                <li><a href="#">Desayuno</a></li>
-                                <li><a href="#">Comida</a></li>
-                                <li><a href="#">Cena</a></li>
-                            </ul>
-                        </li>
-                        <li class="saludable"><a href="#">Recetas saludables</a></li>
-                        <li class="plato-fuerte"><a href="#">Plato fuerte</a></li>
-                        <li class="dropdown-sub postres">
-                            <a href="#">Postres</a>
-                            <ul class="submenu-sub">
-                                <li><a href="#">Caliente</a></li>
-                                <li><a href="#">Frío</a></li>
-                                <li><a href="#">Sin horno</a></li>
-                            </ul>
-                        </li>
-                        <li class="dropdown-sub bebidas">
-                            <a href="#">Bebidas</a>
-                            <ul class="submenu-sub">
-                                <li><a href="#">Calientes</a></li>
-                                <li><a href="#">Frías</a></li>
-                            </ul>
-                        </li>
-                        <li class="botanas"><a href="#">Botanas</a></li>
-                    </ul>
-                </li>
-                <li><a href="consejos.html">Consejos</a></li>
-            </ul>
 
-            <a href="index.html" class="logo">Ximkha</a>
+<header>
+    <nav class="barra-navegacion">
+        <ul class="menu izquierda">
+            <li class="dropdown">
+                <a href="recetas.html">Recetas</a>
+                <ul class="mega-menu">
+                    <li class="mega-item">
+                        <a href="recetas.html">
+                            <span class="mega-emoji">🥩</span>
+                            <span class="mega-item-label">Carnes<small>Res, cerdo, cordero</small></span>
+                        </a>
+                    </li>
+                    <li class="mega-item">
+                        <a href="recetas.html">
+                            <span class="mega-emoji">🍝</span>
+                            <span class="mega-item-label">Pasta<small>Italianas y más</small></span>
+                        </a>
+                    </li>
+                    <li class="mega-item">
+                        <a href="recetas.html">
+                            <span class="mega-emoji">🐟</span>
+                            <span class="mega-item-label">Pescado<small>Mar y río</small></span>
+                        </a>
+                    </li>
+                    <li class="mega-item">
+                        <a href="recetas.html">
+                            <span class="mega-emoji">🍗</span>
+                            <span class="mega-item-label">Pollo<small>Rápido y sabroso</small></span>
+                        </a>
+                    </li>
+                    <li class="mega-item">
+                        <a href="recetas.html">
+                            <span class="mega-emoji">🥗</span>
+                            <span class="mega-item-label">Saludables<small>Ligero y nutritivo</small></span>
+                        </a>
+                    </li>
+                    <li class="mega-item">
+                        <a href="recetas.html">
+                            <span class="mega-emoji">🍰</span>
+                            <span class="mega-item-label">Postres<small>Dulce tentación</small></span>
+                        </a>
+                    </li>
+                    <li class="mega-item">
+                        <a href="recetas.html">
+                            <span class="mega-emoji">🥤</span>
+                            <span class="mega-item-label">Bebidas<small>Calientes y frías</small></span>
+                        </a>
+                    </li>
+                    <li class="mega-item">
+                        <a href="recetas.html">
+                            <span class="mega-emoji">🌮</span>
+                            <span class="mega-item-label">Botanas<small>Para compartir</small></span>
+                        </a>
+                    </li>
+                    <li class="mega-ver-todas">
+                        <a href="recetas.html">✦ Ver todas las recetas</a>
+                    </li>
+                </ul>
+            </li>
+            <li><a href="consejos.html">Consejos</a></li>
+        </ul>
 
-            <ul class="menu derecha">
-                <li><a href="favoritos.html" class="icono" title="Favoritos">❤️</a></li>
-                <li><a href="usuario.html" class="icono" title="Usuario">👤</a></li>
-            </ul>
-        </nav>
-    </header>
+        <a href="index.html" class="logo">Ximkha</a>
 
-    <!-- Contenido -->
-    <main class="seccion-recetas">
-        <div class="breadcrumb">
-            <a href="index.html">Inicio</a> / <a href="recetas.html">Recetas</a>
-        </div>
+        <ul class="menu derecha">
+            <li><a href="favoritos.html" class="icono" title="Favoritos">❤️</a></li>
+            <li><a href="usuario.html" class="icono" title="Usuario">👤</a></li>
+        </ul>
+    </nav>
+</header>
 
-        <h2>Recetas</h2>
+<main class="seccion-recetas">
+    <div class="breadcrumb">
+        <a href="index.html">Inicio</a> / <span>Recetas</span>
+    </div>
 
-        <div class="grid-recetas">
-            <a href="r1.html" class="tarjeta-receta">
-                <img src="https://via.placeholder.com/300x180" alt="Imagen receta" />
-                <div class="info-receta">
-                    <h3>Ensalada Mediterránea</h3>
-                    <p>⏱️ 15 min</p>
-                    <button class="btn-favorito-grande" data-receta="ensalada-mediterranea">❤️</button>
+    <div class="seccion-header">
+        <h2>Todas las recetas</h2>
+    </div>
+
+    <div class="grid-recetas">
+        <a href="r1.html" class="tarjeta-receta">
+            <div class="tarjeta-imagen">
+                <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=600&q=80" alt="Ensalada Mediterránea" />
+                <span class="tarjeta-categoria">Saludable</span>
+                <span class="tarjeta-badge">⏱ 15 min</span>
+                <button class="btn-favorito-flotante btn-favorito-grande" data-receta="ensalada-mediterranea">🤍</button>
+            </div>
+            <div class="info-receta">
+                <h3>Ensalada Mediterránea</h3>
+                <div class="receta-meta">
+                    <span>📊 Fácil</span>
+                    <span>👥 2 personas</span>
+                    <span>🔥 150 kcal</span>
                 </div>
-            </a>
+            </div>
+        </a>
 
-            <a href="r2.html" class="tarjeta-receta">
-                <img src="https://via.placeholder.com/300x180" alt="Imagen receta" />
-                <div class="info-receta">
-                    <h3>Pasta a la Carbonara</h3>
-                    <p>⏱️ 40 min</p>
-                    <button class="btn-favorito-grande" data-receta="pasta-carbonara">❤️</button>
+        <a href="r2.html" class="tarjeta-receta">
+            <div class="tarjeta-imagen">
+                <img src="https://images.unsplash.com/photo-1612874742237-6526221588e3?w=600&q=80" alt="Pasta Carbonara" />
+                <span class="tarjeta-categoria">Pasta</span>
+                <span class="tarjeta-badge">⏱ 40 min</span>
+                <button class="btn-favorito-flotante btn-favorito-grande" data-receta="pasta-carbonara">🤍</button>
+            </div>
+            <div class="info-receta">
+                <h3>Pasta a la Carbonara</h3>
+                <div class="receta-meta">
+                    <span>📊 Fácil</span>
+                    <span>👥 6 personas</span>
+                    <span>🔥 620 kcal</span>
                 </div>
-            </a>
+            </div>
+        </a>
 
-            <a href="r3.html" class="tarjeta-receta">
-                <img src="https://via.placeholder.com/300x180" alt="Imagen receta" />
-                <div class="info-receta">
-                    <h3>Tiramisu</h3>
-                    <p>⏱️ 25 min</p>
-                    <button class="btn-favorito-grande" data-receta="tiramisu">❤️</button>
+        <a href="r3.html" class="tarjeta-receta">
+            <div class="tarjeta-imagen">
+                <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=600&q=80" alt="Tiramisu" />
+                <span class="tarjeta-categoria">Postre</span>
+                <span class="tarjeta-badge">⏱ 25 min</span>
+                <button class="btn-favorito-flotante btn-favorito-grande" data-receta="tiramisu">🤍</button>
+            </div>
+            <div class="info-receta">
+                <h3>Tiramisu</h3>
+                <div class="receta-meta">
+                    <span>📊 Fácil</span>
+                    <span>👥 6 personas</span>
+                    <span>🔥 420 kcal</span>
                 </div>
-            </a>
+            </div>
+        </a>
 
-            <a href="r4.html" class="tarjeta-receta">
-                <img src="https://via.placeholder.com/300x180" alt="Imagen receta" />
-                <div class="info-receta">
-                    <h3>Ramen</h3>
-                    <p>⏱️ 1:15 hrs</p>
-                    <button class="btn-favorito-grande" data-receta="ramen">❤️</button>
+        <a href="r4.html" class="tarjeta-receta">
+            <div class="tarjeta-imagen">
+                <img src="https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=600&q=80" alt="Ramen" />
+                <span class="tarjeta-categoria">Sopa</span>
+                <span class="tarjeta-badge">⏱ 1:15 hrs</span>
+                <button class="btn-favorito-flotante btn-favorito-grande" data-receta="ramen">🤍</button>
+            </div>
+            <div class="info-receta">
+                <h3>Ramen</h3>
+                <div class="receta-meta">
+                    <span>📊 Intermedio</span>
+                    <span>👥 6 personas</span>
+                    <span>🔥 480 kcal</span>
                 </div>
-            </a>
-        </div>
-    </main>
+            </div>
+        </a>
+    </div>
+</main>
 
-    <footer>
-        <p>&copy; 2025 Ximkha - Vida saludable</p>
-    </footer>
+<footer>
+    <p>&copy; 2025 Ximkha — Cocina con alma</p>
+</footer>
 
-    <script src="favoritos.js"></script>
-
+<script src="favoritos.js"></script>
 </body>
 </html>

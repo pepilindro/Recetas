@@ -7,159 +7,108 @@
     <link rel="stylesheet" href="estilos.css" />
 </head>
 <body>
-    <!-- Navbar -->
-    <header>
-        <nav class="barra-navegacion">
-            <ul class="menu izquierda">
-                <li class="dropdown">
-                    <a href="recetas.html">Recetas</a>
-                    <ul class="submenu">
-                        <li class="dropdown-sub ingrediente">
-                            <a href="#">Ingredientes</a>
-                            <ul class="submenu-sub">
-                                <li><a href="#">Carnes</a></li>
-                                <li><a href="#">Pasta</a></li>
-                                <li><a href="#">Pescado</a></li>
-                                <li><a href="#">Pollo</a></li>
-                            </ul>
-                        </li>
-                        <li class="dropdown-sub horario">
-                            <a href="#">Por horario</a>
-                            <ul class="submenu-sub">
-                                <li><a href="#">Desayuno</a></li>
-                                <li><a href="#">Comida</a></li>
-                                <li><a href="#">Cena</a></li>
-                            </ul>
-                        </li>
-                        <li class="saludable"><a href="#">Recetas saludables</a></li>
-                        <li class="plato-fuerte"><a href="#">Plato fuerte</a></li>
-                        <li class="dropdown-sub postres">
-                            <a href="#">Postres</a>
-                            <ul class="submenu-sub">
-                                <li><a href="#">Caliente</a></li>
-                                <li><a href="#">Frío</a></li>
-                                <li><a href="#">Sin horno</a></li>
-                            </ul>
-                        </li>
-                        <li class="dropdown-sub bebidas">
-                            <a href="#">Bebidas</a>
-                            <ul class="submenu-sub">
-                                <li><a href="#">Calientes</a></li>
-                                <li><a href="#">Frías</a></li>
-                            </ul>
-                        </li>
-                        <li class="botanas"><a href="#">Botanas</a></li>
-                    </ul>
-                </li>
-                <li><a href="consejos.html">Consejos</a></li>
-            </ul>
 
-            <a href="index.html" class="logo">Ximkha</a>
+<header>
+    <nav class="barra-navegacion">
+        <ul class="menu izquierda">
+            <li class="dropdown">
+                <a href="recetas.html">Recetas</a>
+                <ul class="mega-menu">
+                    <li class="mega-item"><a href="recetas.html"><span class="mega-emoji">🥩</span><span class="mega-item-label">Carnes<small>Res, cerdo, cordero</small></span></a></li>
+                    <li class="mega-item"><a href="recetas.html"><span class="mega-emoji">🍝</span><span class="mega-item-label">Pasta<small>Italianas y más</small></span></a></li>
+                    <li class="mega-item"><a href="recetas.html"><span class="mega-emoji">🐟</span><span class="mega-item-label">Pescado<small>Mar y río</small></span></a></li>
+                    <li class="mega-item"><a href="recetas.html"><span class="mega-emoji">🍗</span><span class="mega-item-label">Pollo<small>Rápido y sabroso</small></span></a></li>
+                    <li class="mega-item"><a href="recetas.html"><span class="mega-emoji">🥗</span><span class="mega-item-label">Saludables<small>Ligero y nutritivo</small></span></a></li>
+                    <li class="mega-item"><a href="recetas.html"><span class="mega-emoji">🍰</span><span class="mega-item-label">Postres<small>Dulce tentación</small></span></a></li>
+                    <li class="mega-item"><a href="recetas.html"><span class="mega-emoji">🥤</span><span class="mega-item-label">Bebidas<small>Calientes y frías</small></span></a></li>
+                    <li class="mega-item"><a href="recetas.html"><span class="mega-emoji">🌮</span><span class="mega-item-label">Botanas<small>Para compartir</small></span></a></li>
+                    <li class="mega-ver-todas"><a href="recetas.html">✦ Ver todas las recetas</a></li>
+                </ul>
+            </li>
+            <li><a href="consejos.html">Consejos</a></li>
+        </ul>
+        <a href="index.html" class="logo">Ximkha</a>
+        <ul class="menu derecha">
+            <li><a href="favoritos.html" class="icono" title="Favoritos">❤️</a></li>
+            <li><a href="usuario.html" class="icono" title="Usuario">👤</a></li>
+        </ul>
+    </nav>
+</header>
 
-            <ul class="menu derecha">
-                <li><a href="favoritos.html" class="icono" title="Favoritos">❤️</a></li>
-                <li><a href="usuario.html" class="icono" title="Usuario">👤</a></li>
-            </ul>
-        </nav>
-    </header>
+<main class="contenido-receta">
+    <div class="breadcrumb">
+        <a href="index.html">Inicio</a> / <a href="recetas.html">Recetas</a> / <span>Tiramisu</span>
+    </div>
 
-    <!-- Contenido de la receta -->
-    <main class="contenido-receta">
-        <div class="breadcrumb">
-            <a href="index.html">Inicio</a> / <a href="recetas.html">Recetas</a> / <a href="#">Saludables</a> / <span>Tiramisu</span>
+    <div class="contenedor-receta">
+        <div class="header-receta">
+            <div class="imagen-receta">
+                <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=800&q=80" alt="Tiramisu" />
+            </div>
+            <div class="info-basica">
+                <h1>Tiramisu</h1>
+                <div class="datos-receta">
+                    <div class="dato"><span class="icono-dato">⏱️</span><span>25 min</span></div>
+                    <div class="dato"><span class="icono-dato">📊</span><span>Fácil</span></div>
+                    <div class="dato"><span class="icono-dato">👥</span><span>6 personas</span></div>
+                    <button class="btn-favorito-grande" data-receta="tiramisu">🤍</button>
+                </div>
+
+                <div class="descripcion">
+                    <h3>Descripción</h3>
+                    <p>El clásico postre italiano con capas de soletas empapadas en café espresso y una crema suave de mascarpone. Elegante, sin horno y con ese equilibrio perfecto entre lo dulce y lo amargo.</p>
+                </div>
+
+                <div class="tabla-nutricional">
+                    <h3>Información Nutricional</h3>
+                    <div class="valores-nutricionales">
+                        <div class="valor-nutricional"><span class="numero">420</span><span class="unidad">kcal</span></div>
+                        <div class="valor-nutricional"><span class="numero">28g</span><span class="unidad">grasas</span></div>
+                        <div class="valor-nutricional"><span class="numero">6g</span><span class="unidad">proteína</span></div>
+                        <div class="valor-nutricional"><span class="numero">35g</span><span class="unidad">carbohidratos</span></div>
+                    </div>
+                </div>
+            </div>
         </div>
 
-        <div class="contenedor-receta">
-            <!-- Sección superior con imagen y datos básicos -->
-            <div class="header-receta">
-                <div class="imagen-receta">
-                    <img src="https://via.placeholder.com/600x400" alt="Ensalada Mediterránea" />
-                </div>
-                <div class="info-basica">
-                    <h1>Tiramisu</h1>
-                    <div class="datos-receta">
-                        <div class="dato">
-                            <span class="icono-dato">⏱️</span>
-                            <span>25 min</span>
-                        </div>
-                        <div class="dato">
-                            <span class="icono-dato">📊</span>
-                            <span>Fácil</span>
-                        </div>
-                        <div class="dato">
-                            <span class="icono-dato">👥</span>
-                            <span>6 personas</span>
-                        </div>
-                        <button class="btn-favorito-grande" data-receta="pasta-carbonara">❤️</button>
-                    </div>
-                    
-                    <div class="descripcion">
-                        <h3>Descripción</h3>
-                        <p>Un postre con capas suaves y aspectos elegantes con sabor dulce y amargo.</p>
-                    </div>
-
-                    <div class="tabla-nutricional">
-                        <h3>Información Nutricional</h3>
-                        <div class="valores-nutricionales">
-                            <div class="valor-nutricional">
-                                <span class="numero">420</span>
-                                <span class="unidad">kcal</span>
-                            </div>
-                            <div class="valor-nutricional">
-                                <span class="numero">28g</span>
-                                <span class="unidad">grasas</span>
-                            </div>
-                            <div class="valor-nutricional">
-                                <span class="numero">6g</span>
-                                <span class="unidad">proteína</span>
-                            </div>
-                            <div class="valor-nutricional">
-                                <span class="numero">35g</span>
-                                <span class="unidad">carbohidratos</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+        <div class="contenido-receta-detalle">
+            <div class="ingredientes">
+                <h2>Ingredientes</h2>
+                <ul class="lista-ingredientes">
+                    <li>1 paquete de soletas o bizcotelas (Ladyfingers)</li>
+                    <li>250 g de queso mascarpone o queso crema</li>
+                    <li>200 ml de crema para batir</li>
+                    <li>3 a 4 cucharadas de azúcar</li>
+                    <li>1 taza de café espresso frío</li>
+                    <li>Cacao en polvo sin azúcar para espolvorear</li>
+                </ul>
             </div>
 
-            <!-- Sección inferior con ingredientes y pasos -->
-            <div class="contenido-receta-detalle">
-                <div class="ingredientes">
-                    <h2>Ingredientes</h2>
-                    <ul class="lista-ingredientes">
-                        <li>1 paquete de soletas o bizcotelas (tipo "Ladyfingers")</li>
-                        <li>250 g de queso mascarpone o queso crema</li>
-                        <li>200 ml de crema para batir</li>
-                        <li>3 o 4 cucharadas de azúcar/li>
-                        <li>1 taza de café espresso frío</li>
-                        <li>Cacao en polvo para espolvorear</li>
-                    </ul>
-                </div>
-
-                <div class="pasos">
-                    <h2>Pasos</h2>
-                    <ol class="lista-pasos">
-                        <li>Bate el queso con la crema y azúcar hasta formar una mezcla suave.</li>
-                        <li>Pasa las soletas brevemente por el café (no empaparlas).</li>
-                        <li>En un molde, alterna capas de soletas y crema.</li>
-                        <li>Termina con crema y espolvorea cacao.</li>
-                        <li>Refrigera mínimo de 2 a 3 horas.</li>
-                    </ol>
-                </div>
-            </div>
-
-            <div class="consejos">
-                <h3>Consejos</h3>
-                <p>Para las galletas (soletas) solo sumérgelas por 1 segundo. Si las mojas demasiado, se deshacen. Si puede, refrigere de 6 a 8 horas.</p>
+            <div class="pasos">
+                <h2>Pasos</h2>
+                <ol class="lista-pasos">
+                    <li>Bate el queso mascarpone con la crema para batir y el azúcar hasta obtener una mezcla suave y firme.</li>
+                    <li>Prepara el café espresso y déjalo enfriar completamente.</li>
+                    <li>Sumerge brevemente cada soleta en el café frío (solo 1 segundo por cada lado para que no se deshagan).</li>
+                    <li>En un molde rectangular, forma la primera capa de soletas empapadas en café.</li>
+                    <li>Extiende una capa generosa de la crema de mascarpone sobre las soletas.</li>
+                    <li>Repite el proceso con otra capa de soletas y termina cubriendo con crema.</li>
+                    <li>Espolvorea generosamente con cacao en polvo y refrigera mínimo 2 a 3 horas antes de servir.</li>
+                </ol>
             </div>
         </div>
-    </main>
 
-    <footer>
-        <p>&copy; 2025 Ximkha - Vida saludable</p>
-    </footer>
+        <div class="consejos">
+            <h3>💡 Consejos</h3>
+            <p>El secreto está en no remojar demasiado las soletas: un segundo de cada lado es suficiente. Si las dejas más tiempo se deshacen y arruinan la textura. Para mejores resultados, refrigera el tiramisu de 6 a 8 horas, o incluso de un día para otro: los sabores se integran mucho mejor.</p>
+        </div>
+    </div>
+</main>
 
-        <script src="favoritos.js"></script>
+<footer>
+    <p>&copy; 2025 Ximkha — Cocina con alma</p>
+</footer>
 
+<script src="favoritos.js"></script>
 </body>
 </html>

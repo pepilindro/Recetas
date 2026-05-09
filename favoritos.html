@@ -7,95 +7,64 @@
     <link rel="stylesheet" href="estilos.css" />
 </head>
 <body>
-    <!-- Navbar -->
-    <header>
-        <nav class="barra-navegacion">
-            <ul class="menu izquierda">
-                <li class="dropdown">
-                    <a href="recetas.html">Recetas</a>
-                    <ul class="submenu">
-                        <li class="dropdown-sub ingrediente">
-                            <a href="#">Ingredientes</a>
-                            <ul class="submenu-sub">
-                                <li><a href="#">Carnes</a></li>
-                                <li><a href="#">Pasta</a></li>
-                                <li><a href="#">Pescado</a></li>
-                                <li><a href="#">Pollo</a></li>
-                            </ul>
-                        </li>
-                        <li class="dropdown-sub horario">
-                            <a href="#">Por horario</a>
-                            <ul class="submenu-sub">
-                                <li><a href="#">Desayuno</a></li>
-                                <li><a href="#">Comida</a></li>
-                                <li><a href="#">Cena</a></li>
-                            </ul>
-                        </li>
-                        <li class="saludable"><a href="#">Recetas saludables</a></li>
-                        <li class="plato-fuerte"><a href="#">Plato fuerte</a></li>
-                        <li class="dropdown-sub postres">
-                            <a href="#">Postres</a>
-                            <ul class="submenu-sub">
-                                <li><a href="#">Caliente</a></li>
-                                <li><a href="#">Frío</a></li>
-                                <li><a href="#">Sin horno</a></li>
-                            </ul>
-                        </li>
-                        <li class="dropdown-sub bebidas">
-                            <a href="#">Bebidas</a>
-                            <ul class="submenu-sub">
-                                <li><a href="#">Calientes</a></li>
-                                <li><a href="#">Frías</a></li>
-                            </ul>
-                        </li>
-                        <li class="botanas"><a href="#">Botanas</a></li>
-                    </ul>
-                </li>
-                <li><a href="consejos.html">Consejos</a></li>
-            </ul>
 
-            <a href="index.html" class="logo">Ximkha</a>
+<header>
+    <nav class="barra-navegacion">
+        <ul class="menu izquierda">
+            <li class="dropdown">
+                <a href="recetas.html">Recetas</a>
+                <ul class="mega-menu">
+                    <li class="mega-item"><a href="recetas.html"><span class="mega-emoji">🥩</span><span class="mega-item-label">Carnes<small>Res, cerdo, cordero</small></span></a></li>
+                    <li class="mega-item"><a href="recetas.html"><span class="mega-emoji">🍝</span><span class="mega-item-label">Pasta<small>Italianas y más</small></span></a></li>
+                    <li class="mega-item"><a href="recetas.html"><span class="mega-emoji">🐟</span><span class="mega-item-label">Pescado<small>Mar y río</small></span></a></li>
+                    <li class="mega-item"><a href="recetas.html"><span class="mega-emoji">🍗</span><span class="mega-item-label">Pollo<small>Rápido y sabroso</small></span></a></li>
+                    <li class="mega-item"><a href="recetas.html"><span class="mega-emoji">🥗</span><span class="mega-item-label">Saludables<small>Ligero y nutritivo</small></span></a></li>
+                    <li class="mega-item"><a href="recetas.html"><span class="mega-emoji">🍰</span><span class="mega-item-label">Postres<small>Dulce tentación</small></span></a></li>
+                    <li class="mega-item"><a href="recetas.html"><span class="mega-emoji">🥤</span><span class="mega-item-label">Bebidas<small>Calientes y frías</small></span></a></li>
+                    <li class="mega-item"><a href="recetas.html"><span class="mega-emoji">🌮</span><span class="mega-item-label">Botanas<small>Para compartir</small></span></a></li>
+                    <li class="mega-ver-todas"><a href="recetas.html">✦ Ver todas las recetas</a></li>
+                </ul>
+            </li>
+            <li><a href="consejos.html">Consejos</a></li>
+        </ul>
+        <a href="index.html" class="logo">Ximkha</a>
+        <ul class="menu derecha">
+            <li><a href="favoritos.html" class="icono activo" title="Favoritos">❤️</a></li>
+            <li><a href="usuario.html" class="icono" title="Usuario">👤</a></li>
+        </ul>
+    </nav>
+</header>
 
-            <ul class="menu derecha">
-                <li><a href="favoritos.html" class="icono activo" title="Favoritos">❤️</a></li>
-                <li><a href="usuario.html" class="icono" title="Usuario">👤</a></li>
-            </ul>
-        </nav>
-    </header>
+<main class="seccion-favoritos">
+    <div class="breadcrumb">
+        <a href="index.html">Inicio</a> / <span>Favoritos</span>
+    </div>
 
-    <!-- Contenido de favoritos -->
-    <main class="seccion-favoritos">
-        <div class="breadcrumb">
-            <a href="index.html">Inicio</a> / <span>Favoritos</span>
-        </div>
+    <div class="header-favoritos">
+        <h2>Mis Recetas Favoritas</h2>
+        <p class="contador-favoritos">
+            <span id="contador">0</span> recetas guardadas
+        </p>
+    </div>
 
-        <div class="header-favoritos">
-            <h2>Mis Recetas Favoritas</h2>
-            <p class="contador-favoritos">
-                <span id="contador">0</span> recetas guardadas
-            </p>
-        </div>
+    <div id="mensaje-vacio" class="mensaje-vacio">
+        <div class="icono-corazon">💔</div>
+        <h3>No tienes recetas favoritas aún</h3>
+        <p>Explora nuestras recetas y guarda las que más te gusten tocando el corazón ❤️</p>
+        <a href="recetas.html" class="btn-explorar">🍳 Explorar recetas</a>
+    </div>
 
-        <div id="mensaje-vacio" class="mensaje-vacio">
-            <div class="icono-corazon">💔</div>
-            <h3>No tienes recetas favoritas aún</h3>
-            <p>Explora nuestras recetas y guarda las que más te gusten haciendo clic en el corazón</p>
-            <a href="recetas.html" class="btn-explorar">Explorar Recetas</a>
-        </div>
+    <div id="grid-favoritos" class="grid-recetas" style="max-width:1280px;margin:0 auto;"></div>
 
-        <div id="grid-favoritos" class="grid-recetas">
-            <!-- Las recetas favoritas se cargarán aquí dinámicamente -->
-        </div>
+    <div class="acciones-favoritos">
+        <button id="btn-limpiar" class="btn-limpiar">Limpiar todos los favoritos</button>
+    </div>
+</main>
 
-        <div class="acciones-favoritos">
-            <button id="btn-limpiar" class="btn-limpiar">Limpiar Favoritos</button>
-        </div>
-    </main>
+<footer>
+    <p>&copy; 2025 Ximkha — Cocina con alma</p>
+</footer>
 
-    <footer>
-        <p>&copy; 2025 Ximkha - Vida saludable</p>
-    </footer>
-
-    <script src="favoritos.js"></script>
+<script src="favoritos.js"></script>
 </body>
 </html>

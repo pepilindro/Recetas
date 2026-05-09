@@ -7,173 +7,141 @@
     <link rel="stylesheet" href="estilos.css" />
 </head>
 <body>
-    <!-- Navbar -->
-    <header>
-        <nav class="barra-navegacion">
-            <ul class="menu izquierda">
-                <li class="dropdown">
-                    <a href="recetas.html">Recetas</a>
-                    <ul class="submenu">
-                        <li class="dropdown-sub ingrediente">
-                            <a href="#">Ingredientes</a>
-                            <ul class="submenu-sub">
-                                <li><a href="#">Carnes</a></li>
-                                <li><a href="#">Pasta</a></li>
-                                <li><a href="#">Pescado</a></li>
-                                <li><a href="#">Pollo</a></li>
-                            </ul>
-                        </li>
-                        <li class="dropdown-sub horario">
-                            <a href="#">Por horario</a>
-                            <ul class="submenu-sub">
-                                <li><a href="#">Desayuno</a></li>
-                                <li><a href="#">Comida</a></li>
-                                <li><a href="#">Cena</a></li>
-                            </ul>
-                        </li>
-                        <li class="saludable"><a href="#">Recetas saludables</a></li>
-                        <li class="plato-fuerte"><a href="#">Plato fuerte</a></li>
-                        <li class="dropdown-sub postres">
-                            <a href="#">Postres</a>
-                            <ul class="submenu-sub">
-                                <li><a href="#">Caliente</a></li>
-                                <li><a href="#">Frío</a></li>
-                                <li><a href="#">Sin horno</a></li>
-                            </ul>
-                        </li>
-                        <li class="dropdown-sub bebidas">
-                            <a href="#">Bebidas</a>
-                            <ul class="submenu-sub">
-                                <li><a href="#">Calientes</a></li>
-                                <li><a href="#">Frías</a></li>
-                            </ul>
-                        </li>
-                        <li class="botanas"><a href="#">Botanas</a></li>
-                    </ul>
-                </li>
-                <li><a href="consejos.html">Consejos</a></li>
-            </ul>
 
-            <a href="index.html" class="logo">Ximkha</a>
+<header>
+    <nav class="barra-navegacion">
+        <ul class="menu izquierda">
+            <li class="dropdown">
+                <a href="recetas.html">Recetas</a>
+                <ul class="mega-menu">
+                    <li class="mega-item">
+                        <a href="recetas.html"><span class="mega-emoji">🥩</span><span class="mega-item-label">Carnes<small>Res, cerdo, cordero</small></span></a>
+                    </li>
+                    <li class="mega-item">
+                        <a href="recetas.html"><span class="mega-emoji">🍝</span><span class="mega-item-label">Pasta<small>Italianas y más</small></span></a>
+                    </li>
+                    <li class="mega-item">
+                        <a href="recetas.html"><span class="mega-emoji">🐟</span><span class="mega-item-label">Pescado<small>Mar y río</small></span></a>
+                    </li>
+                    <li class="mega-item">
+                        <a href="recetas.html"><span class="mega-emoji">🍗</span><span class="mega-item-label">Pollo<small>Rápido y sabroso</small></span></a>
+                    </li>
+                    <li class="mega-item">
+                        <a href="recetas.html"><span class="mega-emoji">🥗</span><span class="mega-item-label">Saludables<small>Ligero y nutritivo</small></span></a>
+                    </li>
+                    <li class="mega-item">
+                        <a href="recetas.html"><span class="mega-emoji">🍰</span><span class="mega-item-label">Postres<small>Dulce tentación</small></span></a>
+                    </li>
+                    <li class="mega-item">
+                        <a href="recetas.html"><span class="mega-emoji">🥤</span><span class="mega-item-label">Bebidas<small>Calientes y frías</small></span></a>
+                    </li>
+                    <li class="mega-item">
+                        <a href="recetas.html"><span class="mega-emoji">🌮</span><span class="mega-item-label">Botanas<small>Para compartir</small></span></a>
+                    </li>
+                    <li class="mega-ver-todas">
+                        <a href="recetas.html">✦ Ver todas las recetas</a>
+                    </li>
+                </ul>
+            </li>
+            <li><a href="consejos.html">Consejos</a></li>
+        </ul>
+        <a href="index.html" class="logo">Ximkha</a>
+        <ul class="menu derecha">
+            <li><a href="favoritos.html" class="icono" title="Favoritos">❤️</a></li>
+            <li><a href="usuario.html" class="icono" title="Usuario">👤</a></li>
+        </ul>
+    </nav>
+</header>
 
-            <ul class="menu derecha">
-                <li><a href="favoritos.html" class="icono" title="Favoritos">❤️</a></li>
-                <li><a href="usuario.html" class="icono" title="Usuario">👤</a></li>
-            </ul>
-        </nav>
-    </header>
+<main class="contenido-receta">
+    <div class="breadcrumb">
+        <a href="index.html">Inicio</a> / <a href="recetas.html">Recetas</a> / <span>Ramen</span>
+    </div>
 
-    <!-- Contenido de la receta -->
-    <main class="contenido-receta">
-        <div class="breadcrumb">
-            <a href="index.html">Inicio</a> / <a href="recetas.html">Recetas</a> / <a href="#">Saludables</a> / <span>Ramen</span>
+    <div class="contenedor-receta">
+        <div class="header-receta">
+            <div class="imagen-receta">
+                <img src="https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=800&q=80" alt="Ramen" />
+            </div>
+            <div class="info-basica">
+                <h1>Ramen</h1>
+                <div class="datos-receta">
+                    <div class="dato"><span class="icono-dato">⏱️</span><span>1 h 15 min</span></div>
+                    <div class="dato"><span class="icono-dato">📊</span><span>Intermedio</span></div>
+                    <div class="dato"><span class="icono-dato">👥</span><span>6 personas</span></div>
+                    <button class="btn-favorito-grande" data-receta="ramen">🤍</button>
+                </div>
+
+                <div class="descripcion">
+                    <h3>Descripción</h3>
+                    <p>Sopa tradicional japonesa con caldo profundo y aromático, fideos elásticos, proteínas variadas y verduras frescas. Un tazón reconfortante con capas de sabor que se construyen con paciencia y buenos ingredientes.</p>
+                </div>
+
+                <div class="tabla-nutricional">
+                    <h3>Información Nutricional</h3>
+                    <div class="valores-nutricionales">
+                        <div class="valor-nutricional"><span class="numero">480</span><span class="unidad">kcal</span></div>
+                        <div class="valor-nutricional"><span class="numero">15g</span><span class="unidad">grasas</span></div>
+                        <div class="valor-nutricional"><span class="numero">38g</span><span class="unidad">proteína</span></div>
+                        <div class="valor-nutricional"><span class="numero">46g</span><span class="unidad">carbohidratos</span></div>
+                    </div>
+                </div>
+            </div>
         </div>
 
-        <div class="contenedor-receta">
-            <!-- Sección superior con imagen y datos básicos -->
-            <div class="header-receta">
-                <div class="imagen-receta">
-                    <img src="https://via.placeholder.com/600x400" alt="Ensalada Mediterránea" />
-                </div>
-                <div class="info-basica">
-                    <h1>Tiramisu</h1>
-                    <div class="datos-receta">
-                        <div class="dato">
-                            <span class="icono-dato">⏱️</span>
-                            <span>1:15 hrs</span>
-                        </div>
-                        <div class="dato">
-                            <span class="icono-dato">📊</span>
-                            <span>Intermedio</span>
-                        </div>
-                        <div class="dato">
-                            <span class="icono-dato">👥</span>
-                            <span>6 personas</span>
-                        </div>
-                        <button class="btn-favorito-grande" data-receta="pasta-carbonara">❤️</button>
-                    </div>
-                    
-                    <div class="descripcion">
-                        <h3>Descripción</h3>
-                        <p>Sopa tradicional japonesa con un sabor exquisito.</p>
-                    </div>
-
-                    <div class="tabla-nutricional">
-                        <h3>Información Nutricional</h3>
-                        <div class="valores-nutricionales">
-                            <div class="valor-nutricional">
-                                <span class="numero">480</span>
-                                <span class="unidad">kcal</span>
-                            </div>
-                            <div class="valor-nutricional">
-                                <span class="numero">15g</span>
-                                <span class="unidad">grasas</span>
-                            </div>
-                            <div class="valor-nutricional">
-                                <span class="numero">38g</span>
-                                <span class="unidad">proteína</span>
-                            </div>
-                            <div class="valor-nutricional">
-                                <span class="numero">46g</span>
-                                <span class="unidad">carbohidratos</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+        <div class="contenido-receta-detalle">
+            <div class="ingredientes">
+                <h2>Ingredientes</h2>
+                <ul class="lista-ingredientes">
+                    <li>2 litros de agua o caldo de res</li>
+                    <li>2 cucharadas de aceite de ajonjolí (sésamo)</li>
+                    <li>1 cucharada de jengibre fresco picado</li>
+                    <li>3 dientes de ajo machacados</li>
+                    <li>1 cebolla blanca en cuartos</li>
+                    <li>2 cucharadas de salsa de soya baja en sodio</li>
+                    <li>1 cucharada de miso (opcional)</li>
+                    <li>1 cubo de consomé de res o pollo</li>
+                    <li>2 cucharadas de vinagre de arroz o manzana</li>
+                    <li>500 g de pechuga de pollo en tiras</li>
+                    <li>200 g de carne de res (falda o lomo)</li>
+                    <li>6 huevos</li>
+                    <li>200 g de tofu firme en cubos (opcional)</li>
+                    <li>500 g de fideos ramen integrales o normales</li>
+                    <li>1 zanahoria grande en tiras</li>
+                    <li>1 taza de espinaca o acelga</li>
+                    <li>1 taza de brotes de soya</li>
+                    <li>1 puerro o cebollín en rodajas finas</li>
+                    <li>1 taza de champiñones (shiitake o blancos)</li>
+                    <li>Algas nori en tiras (opcional)</li>
+                </ul>
             </div>
 
-            <!-- Sección inferior con ingredientes y pasos -->
-            <div class="contenido-receta-detalle">
-                <div class="ingredientes">
-                    <h2>Ingredientes</h2>
-                    <ul class="lista-ingredientes">
-                        <li>2 litros de agua o caldo de res.<li>
-                        <li>2 cucharadas de aceite de ajonjolí (sésamo)<li>
-                        <li>1 cucharada de jengibre fresco picado.<li>
-                        <li>3 dientes de ajo machacados.<li>
-                        <li>1 cebolla blanca en cuartos.<li>
-                        <li>2 cucharadas de salsa de soya baja en sodio.<li>
-                        <li>1 cucharada de miso (opcional, pero le da mucho sabor).<li>
-                        <li>1 cubo de consomé de res o pollo sin grasa.<li>
-                        <li>2 cucharadas de vinagre de arroz o manzana.<li>
-                        <li>500 g de pechuga de pollo (o muslo deshuesado), cortado en tiras.<li>
-                        <li>200 g de carne de res (falda, suadero o lomo delgado).<li>
-                        <li>6 huevos.<li>
-                        <li>Tofu firme en cubos (opcional, 200 g).<li>
-                        <li>500 g de fideos ramen integrales o normales (pueden ser fideos de arroz o soba si quieres versión más saludable).<li>
-                        <li>1 zanahoria grande en tiras.<li>
-                        <li>1 taza de espinaca o acelga.<li>
-                        <li>1 taza de brotes de soya.<li>
-                        <li>1 puerro o cebollín en rodajas finas.<li>
-                        <li>1 taza de champiñones (shiitake, portobello o blancos).<li>
-                        <li>Algas nori en tiras (opcional).<li>
-                    </ul>
-                </div>
-
-                <div class="pasos">
-                    <h2>Pasos</h2>
-                    <ol class="lista-pasos">
-                        <li>Bate el queso con la crema y azúcar hasta formar una mezcla suave.</li>
-                        <li>Pasa las soletas brevemente por el café (no empaparlas).</li>
-                        <li>En un molde, alterna capas de soletas y crema.</li>
-                        <li>Termina con crema y espolvorea cacao.</li>
-                        <li>Refrigera mínimo de 2 a 3 horas.</li>
-                    </ol>
-                </div>
-            </div>
-
-            <div class="consejos">
-                <h3>Consejos</h3>
-                <p>Para las galletas (soletas) solo sumérgelas por 1 segundo. Si las mojas demasiado, se deshacen. Si puede, refrigere de 6 a 8 horas.</p>
+            <div class="pasos">
+                <h2>Pasos</h2>
+                <ol class="lista-pasos">
+                    <li>Calienta el aceite de ajonjolí en una olla grande a fuego medio. Sofríe el ajo y el jengibre por 2 minutos hasta que aromen.</li>
+                    <li>Agrega la cebolla en cuartos y deja dorar ligeramente por 3 minutos más.</li>
+                    <li>Vierte el agua o caldo, la salsa de soya, el miso y el consomé. Lleva a ebullición y luego baja el fuego. Cocina a fuego bajo por 30 minutos.</li>
+                    <li>Mientras tanto, cuece los huevos en agua hirviendo por 7 minutos para obtener una yema semilíquida. Enfría en agua con hielo, pela y reserva.</li>
+                    <li>En una sartén aparte, cocina el pollo y la carne en tiras con un poco de soya hasta que estén dorados. Reserva.</li>
+                    <li>Cuece los fideos ramen según las indicaciones del paquete. Escurre y divide en los tazones.</li>
+                    <li>Cuela el caldo y viértelo sobre los fideos. Añade el vinagre de arroz al gusto.</li>
+                    <li>Coloca encima las proteínas, los huevos cortados a la mitad, las verduras, los brotes de soya, el cebollín y las algas. Sirve de inmediato.</li>
+                </ol>
             </div>
         </div>
-    </main>
 
-    <footer>
-        <p>&copy; 2025 Ximkha - Vida saludable</p>
-    </footer>
+        <div class="consejos">
+            <h3>💡 Consejos</h3>
+            <p>El secreto del ramen está en el caldo: entre más tiempo lo dejes reducir, más concentrado y sabroso quedará. Para los huevos, usa el truco de agua con hielo justo al sacarlos para detener la cocción y lograr la yema cremosa perfecta. Los fideos se ablandan rápido, así que agrégalos justo antes de servir.</p>
+        </div>
+    </div>
+</main>
 
-        <script src="favoritos.js"></script>
+<footer>
+    <p>&copy; 2025 Ximkha — Cocina con alma</p>
+</footer>
 
+<script src="favoritos.js"></script>
 </body>
 </html>

@@ -1,564 +1,751 @@
-/* Reset básico */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+/* =====================
+   RESET & BASE
+   ===================== */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #fff;
-    color: #222;
-    line-height: 1.6;
+:root {
+    --negro: #0a0a0a;
+    --blanco: #fafaf8;
+    --crema: #f5f0e8;
+    --acento: #c8873a;
+    --acento-oscuro: #a06828;
+    --acento-claro: #e8b87a;
+    --gris-suave: #f0ede8;
+    --gris-medio: #9a9590;
+    --texto: #2a2520;
+    --texto-suave: #6a6560;
+    --sombra: 0 4px 24px rgba(0,0,0,0.08);
+    --sombra-hover: 0 12px 40px rgba(0,0,0,0.15);
+    --radio: 14px;
+    --radio-grande: 22px;
 }
 
-/* Header */
+body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--blanco);
+    color: var(--texto);
+    line-height: 1.65;
+}
+
+/* =====================
+   HEADER & NAVBAR
+   ===================== */
 header {
-    background-color: #000;
-    padding: 15px 30px;
+    background-color: var(--negro);
     position: sticky;
     top: 0;
     z-index: 1000;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
 }
 
 .barra-navegacion {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    max-width: 1200px;
+    max-width: 1280px;
     margin: 0 auto;
+    padding: 0 32px;
+    height: 68px;
 }
 
 .menu {
     list-style: none;
     display: flex;
-    gap: 25px;
+    gap: 6px;
     align-items: center;
 }
 
-.menu.izquierda {
-    flex: 1;
-    justify-content: flex-start;
-}
-
-.menu.derecha {
-    flex: 1;
-    justify-content: flex-end;
-}
+.menu.izquierda { flex: 1; justify-content: flex-start; }
+.menu.derecha   { flex: 1; justify-content: flex-end; }
 
 .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: var(--blanco);
+    text-decoration: none;
+    letter-spacing: 2px;
+    transition: color 0.3s;
     flex: 1;
     text-align: center;
-    font-size: 2rem;
-    color: white;
-    text-decoration: none;
-    font-weight: 700;
-    letter-spacing: 1px;
-    transition: transform 0.3s ease;
 }
+.logo:hover { color: var(--acento-claro); }
 
-.logo:hover {
-    transform: scale(1.05);
-}
-
-.menu a {
-    color: white;
+.menu > li > a {
+    color: rgba(255,255,255,0.82);
     text-decoration: none;
+    font-size: 0.88rem;
     font-weight: 500;
-    transition: color 0.3s ease;
-    padding: 8px 12px;
-    border-radius: 6px;
+    letter-spacing: 0.3px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    transition: all 0.25s;
+    display: block;
+}
+.menu > li > a:hover {
+    color: #fff;
+    background: rgba(255,255,255,0.1);
 }
 
-.menu a:hover {
-    color: #f0f0f0;
-    background-color: rgba(255, 255, 255, 0.1);
+/* Iconos de la derecha */
+.icono {
+    font-size: 1.25rem;
+    transition: transform 0.25s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
 }
+.icono:hover { transform: scale(1.15); background: rgba(255,255,255,0.1) !important; }
+.icono.activo { background: rgba(200,135,58,0.2) !important; }
 
-/* Dropdown menus - SIN PUNTOS */
-.dropdown {
-    position: relative;
-}
+/* =====================
+   MEGA-MENÚ
+   ===================== */
+.dropdown { position: relative; }
 
-.submenu {
+.mega-menu {
     display: none;
     position: absolute;
-    top: 100%;
-    left: 0;
-    background-color: #070707;
-    border-radius: 12px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
-    min-width: 220px;
-    padding: 8px 0;
-    z-index: 100;
+    top: calc(100% + 12px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 680px;
+    background: #111;
+    border-radius: var(--radio-grande);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.08);
+    padding: 28px;
     opacity: 0;
-    transform: translateY(-10px);
-    transition: opacity 0.3s ease, transform 0.3s ease;
-    list-style: none; /* Eliminar puntos */
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    transform: translateX(-50%) translateY(-8px);
+    list-style: none;
 }
 
-.dropdown:hover .submenu {
-    display: block;
+.dropdown:hover .mega-menu {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
     opacity: 1;
-    transform: translateY(0);
+    pointer-events: all;
+    transform: translateX(-50%) translateY(0);
+    animation: megaFadeIn 0.25s ease forwards;
 }
 
-.dropdown-sub {
-    position: relative;
+@keyframes megaFadeIn {
+    from { opacity: 0; transform: translateX(-50%) translateY(-8px); }
+    to   { opacity: 1; transform: translateX(-50%) translateY(0); }
 }
 
-.submenu-sub {
-    display: none;
-    position: absolute;
-    top: 0;
-    left: 100%;
-    background-color: #070707;
-    border-radius: 12px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
-    min-width: 180px;
-    padding: 8px 0;
-    z-index: 101;
-    list-style: none; /* Eliminar puntos */
-}
-
-.dropdown-sub:hover .submenu-sub {
+/* Encabezado del mega-menú */
+.mega-menu::before {
+    content: 'Explorar Recetas';
     display: block;
+    grid-column: 1 / -1;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    color: var(--acento-claro);
+    padding-bottom: 16px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
 }
 
-.submenu li, .submenu-sub li {
-    list-style: none; /* Eliminar puntos explícitamente */
+.mega-item {
+    list-style: none;
 }
 
-.submenu li a, .submenu-sub li a {
-    display: block;
-    padding: 12px 20px;
-    color: #f5f5f5;
+.mega-item a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
     text-decoration: none;
-    font-size: 0.9rem;
+    color: rgba(255,255,255,0.75);
+    font-size: 0.88rem;
     font-weight: 500;
-    transition: all 0.3s ease;
-    border-left: 3px solid transparent;
+    transition: all 0.2s;
+    border: 1px solid transparent;
 }
 
-.submenu li a:hover,
-.submenu-sub li a:hover {
-    background-color: #333;
-    border-left-color: #fff;
-    padding-left: 25px;
-}
-
-/* Colores por categoría - mejorados */
-.ingrediente > a {
-    background: linear-gradient(135deg, #f6d365, #fda085);
-    color: #2c3e50;
-    font-weight: 600;
-    border-radius: 8px;
-    margin: 2px 8px;
-}
-
-.horario > a {
-    background: linear-gradient(135deg, #a8edea, #fed6e3);
-    color: #2c3e50;
-    font-weight: 600;
-    border-radius: 8px;
-    margin: 2px 8px;
-}
-
-.saludable > a {
-    background: linear-gradient(135deg, #d299c2, #fef9d7);
-    color: #2c3e50;
-    font-weight: 600;
-    border-radius: 8px;
-    margin: 2px 8px;
-}
-
-.plato-fuerte > a {
-    background: linear-gradient(135deg, #89f7fe, #66a6ff);
-    color: #2c3e50;
-    font-weight: 600;
-    border-radius: 8px;
-    margin: 2px 8px;
-}
-
-.postres > a {
-    background: linear-gradient(135deg, #f093fb, #f5576c);
-    color: white;
-    font-weight: 600;
-    border-radius: 8px;
-    margin: 2px 8px;
-}
-
-.bebidas > a {
-    background: linear-gradient(135deg, #4facfe, #00f2fe);
-    color: #2c3e50;
-    font-weight: 600;
-    border-radius: 8px;
-    margin: 2px 8px;
-}
-
-.botanas > a {
-    background: linear-gradient(135deg, #43e97b, #38f9d7);
-    color: #2c3e50;
-    font-weight: 600;
-    border-radius: 8px;
-    margin: 2px 8px;
-}
-
-/* Efectos hover para categorías */
-.submenu li[class] > a:hover {
+.mega-item a:hover {
+    background: rgba(200,135,58,0.12);
+    border-color: rgba(200,135,58,0.25);
+    color: #fff;
     transform: translateX(3px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
-/* Contenido principal */
-.contenido-principal {
-    padding: 120px 30px 80px;
-    text-align: center;
-    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-    min-height: 70vh;
+.mega-item a .mega-emoji {
+    font-size: 1.35rem;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.06);
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.mega-item a:hover .mega-emoji {
+    background: rgba(200,135,58,0.2);
+}
+
+.mega-item-label { line-height: 1.2; }
+.mega-item-label small {
+    display: block;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.4);
+    font-weight: 400;
+    margin-top: 2px;
+}
+
+/* Separador "Ver todas" */
+.mega-ver-todas {
+    grid-column: 1 / -1;
+    margin-top: 8px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    list-style: none;
+}
+
+.mega-ver-todas a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px;
+    background: linear-gradient(135deg, var(--acento), var(--acento-oscuro));
+    border-radius: 10px;
+    color: #fff !important;
+    font-weight: 600;
+    font-size: 0.88rem;
+    text-decoration: none;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+    border: 1px solid transparent !important;
+}
+
+.mega-ver-todas a:hover {
+    background: linear-gradient(135deg, var(--acento-claro), var(--acento));
+    transform: none !important;
+    box-shadow: 0 4px 16px rgba(200,135,58,0.35);
+}
+
+/* Flecha indicadora del dropdown */
+.dropdown > a::after {
+    content: ' ›';
+    font-size: 0.9rem;
+    opacity: 0.5;
+    transition: transform 0.2s;
+    display: inline-block;
+}
+.dropdown:hover > a::after {
+    transform: rotate(90deg);
+    opacity: 1;
+}
+
+/* =====================
+   HERO - INDEX
+   ===================== */
+.hero {
+    min-height: calc(100vh - 68px);
+    background: var(--negro);
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 30px;
+    position: relative;
+    overflow: hidden;
 }
 
-.contenido-principal h1 {
-    font-size: 3.5rem;
-    color: #2c3e50;
-    margin-bottom: 20px;
-    font-weight: 300;
-    letter-spacing: 2px;
-    animation: fadeInUp 1s ease-out;
+/* Fondo con textura de puntos */
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(200,135,58,0.08) 1px, transparent 1px);
+    background-size: 32px 32px;
+    pointer-events: none;
 }
 
-.lema {
-    font-size: 1.4rem;
-    color: #7f8c8d;
+/* Orbe de luz ambiental */
+.hero::after {
+    content: '';
+    position: absolute;
+    top: -20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(200,135,58,0.12) 0%, transparent 65%);
+    pointer-events: none;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(200,135,58,0.12);
+    border: 1px solid rgba(200,135,58,0.3);
+    color: var(--acento-claro);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 7px 16px;
+    border-radius: 50px;
+    margin-bottom: 32px;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.8s ease both;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 700;
+    color: var(--blanco);
+    line-height: 1.1;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.8s ease 0.1s both;
+}
+
+.hero h1 em {
     font-style: italic;
+    color: var(--acento-claro);
+}
+
+.hero-subtitulo {
+    font-size: 1.15rem;
+    color: rgba(255,255,255,0.55);
     font-weight: 300;
-    animation: fadeInUp 1s ease-out 0.3s both;
+    max-width: 480px;
+    margin-bottom: 48px;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.8s ease 0.2s both;
+    line-height: 1.7;
 }
 
-/* Animaciones */
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.hero-botones {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.8s ease 0.3s both;
+    margin-bottom: 72px;
 }
 
-/* Footer */
-footer {
-    background-color: #2c3e50;
-    color: #ecf0f1;
+.btn-primario {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--acento), var(--acento-oscuro));
+    color: #fff;
+    padding: 14px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.3s;
+    box-shadow: 0 4px 20px rgba(200,135,58,0.35);
+}
+.btn-primario:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(200,135,58,0.45);
+}
+
+.btn-secundario {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.07);
+    color: rgba(255,255,255,0.85);
+    padding: 14px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: all 0.3s;
+    border: 1px solid rgba(255,255,255,0.12);
+}
+.btn-secundario:hover {
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* Stats del hero */
+.hero-stats {
+    display: flex;
+    gap: 48px;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.8s ease 0.4s both;
+}
+
+.hero-stat {
     text-align: center;
-    padding: 25px 20px;
-    font-size: 0.9rem;
-    margin-top: 0;
 }
 
-/* Iconos */
-.icono {
-    font-size: 1.3rem;
-    transition: transform 0.3s ease;
+.hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--blanco);
+    display: block;
 }
 
-.icono:hover {
-    transform: scale(1.2);
+.hero-stat-label {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 500;
 }
 
-/* Página de recetas - MEJORADA */
+/* Divisor hero */
+.hero-divider {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: var(--blanco);
+    clip-path: ellipse(55% 100% at 50% 100%);
+}
+
+/* =====================
+   CATEGORÍAS HERO (debajo del hero)
+   ===================== */
+.categorias-hero {
+    padding: 64px 32px;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.categorias-hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--texto);
+    margin-bottom: 36px;
+    font-weight: 600;
+}
+
+.categorias-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.categoria-card {
+    background: var(--gris-suave);
+    border-radius: var(--radio);
+    padding: 28px 24px;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: all 0.3s;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.categoria-card:hover {
+    background: var(--negro);
+    transform: translateY(-4px);
+    box-shadow: var(--sombra-hover);
+}
+
+.categoria-card:hover .cat-titulo { color: #fff; }
+.categoria-card:hover .cat-desc { color: rgba(255,255,255,0.5); }
+
+.cat-emoji { font-size: 2rem; }
+.cat-titulo { font-weight: 600; font-size: 1rem; color: var(--texto); }
+.cat-desc { font-size: 0.82rem; color: var(--texto-suave); }
+
+/* =====================
+   SECCIÓN RECETAS
+   ===================== */
 .seccion-recetas {
-    padding: 80px 30px 60px;
-    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-    min-height: 80vh;
+    padding: 80px 32px 80px;
+    background: var(--blanco);
 }
 
-.seccion-recetas h2 {
-    font-size: 2.8rem;
-    margin-bottom: 50px;
-    color: #2c3e50;
-    text-align: center;
-    font-weight: 300;
-    letter-spacing: 1px;
+.seccion-header {
+    max-width: 1280px;
+    margin: 0 auto 48px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
 }
+
+.seccion-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    color: var(--texto);
+    font-weight: 600;
+}
+
+.seccion-header a {
+    color: var(--acento);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+}
+.seccion-header a:hover { color: var(--acento-oscuro); }
 
 .grid-recetas {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 35px;
-    max-width: 1200px;
+    gap: 28px;
+    max-width: 1280px;
     margin: 0 auto;
-    padding: 20px 15px;
 }
 
+/* =====================
+   TARJETAS DE RECETA
+   ===================== */
 .tarjeta-receta {
     text-decoration: none;
     color: inherit;
-    background-color: white;
-    border-radius: 16px;
+    background: #fff;
+    border-radius: var(--radio-grande);
     overflow: hidden;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
-    transition: all 0.3s ease;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+    transition: all 0.35s cubic-bezier(0.34, 1.2, 0.64, 1);
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(0,0,0,0.06);
     position: relative;
 }
 
 .tarjeta-receta:hover {
     transform: translateY(-8px);
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.13);
+    border-color: transparent;
 }
 
-.tarjeta-receta img {
+.tarjeta-imagen {
+    position: relative;
+    overflow: hidden;
+    height: 210px;
+}
+
+.tarjeta-imagen img {
     width: 100%;
-    height: 200px;
+    height: 100%;
     object-fit: cover;
-    display: block;
-    transition: transform 0.3s ease;
+    transition: transform 0.5s ease;
 }
 
-.tarjeta-receta:hover img {
-    transform: scale(1.05);
+.tarjeta-receta:hover .tarjeta-imagen img {
+    transform: scale(1.08);
 }
 
-.info-receta {
-    padding: 20px 25px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-}
-
-.info-receta h3 {
-    margin: 0 0 12px;
-    font-size: 1.3rem;
-    color: #2c3e50;
-    font-weight: 600;
-}
-
-.info-receta p {
-    margin: 0 0 15px;
-    color: #7f8c8d;
-    font-size: 0.95rem;
-    font-weight: 500;
-}
-
-.btn-favorito {
-    background: none;
-    border: none;
-    font-size: 1.4rem;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    padding: 5px;
-    border-radius: 50%;
-    color: #bdc3c7;
-}
-
-.btn-favorito:hover {
-    transform: scale(1.3);
-    color: #e74c3c;
-    background-color: rgba(231, 76, 60, 0.1);
-}
-
-/* Mejorar botones de favoritos */
-.btn-favorito, .btn-favorito-grande {
-    position: relative;
-    z-index: 10;
-}
-
-.tarjeta-receta {
-    position: relative;
-}
-
-.tarjeta-receta .btn-favorito {
+/* Badge de tiempo sobre imagen */
+.tarjeta-badge {
     position: absolute;
-    top: 15px;
-    right: 15px;
-    background: rgba(255, 255, 255, 0.9);
-    backdrop-filter: blur(10px);
+    bottom: 12px;
+    left: 12px;
+    background: rgba(0,0,0,0.65);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 50px;
+    letter-spacing: 0.3px;
+}
+
+/* Badge de categoría */
+.tarjeta-categoria {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--acento);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 50px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+/* Botón favorito flotante */
+.btn-favorito-flotante {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(8px);
+    border: none;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
-    width: 40px;
-    height: 40px;
+    font-size: 1rem;
+    cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
+    transition: all 0.25s;
+    z-index: 2;
+}
+.btn-favorito-flotante:hover {
+    background: #fff;
+    transform: scale(1.15);
 }
 
-.tarjeta-receta .btn-favorito:hover {
-    background: rgba(255, 255, 255, 1);
+.info-receta {
+    padding: 20px 22px 22px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
-/* Breadcrumb mejorado */
+.info-receta h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--texto);
+    line-height: 1.3;
+}
+
+.info-receta .receta-meta {
+    display: flex;
+    gap: 14px;
+    font-size: 0.8rem;
+    color: var(--texto-suave);
+}
+
+.receta-meta span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Botón grande de favorito (en páginas de detalle) */
+.btn-favorito-grande {
+    background: none;
+    border: 2px solid rgba(0,0,0,0.1);
+    font-size: 1.4rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    padding: 8px;
+    border-radius: 50%;
+    color: #bbb;
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.btn-favorito-grande:hover {
+    border-color: #e74c3c;
+    background: rgba(231,76,60,0.08);
+    transform: scale(1.1);
+}
+.btn-favorito-grande.favorito-activo { color: #e74c3c; border-color: #e74c3c; }
+
+/* =====================
+   BREADCRUMB
+   ===================== */
 .breadcrumb {
-    text-align: left;
-    max-width: 1200px;
-    margin: 0 auto 30px;
-    font-size: 0.9rem;
-    color: #7f8c8d;
-    padding: 0 15px;
-    background-color: rgba(255, 255, 255, 0.7);
-    border-radius: 8px;
-    padding: 12px 20px;
-    backdrop-filter: blur(10px);
+    max-width: 1280px;
+    margin: 0 auto 28px;
+    font-size: 0.85rem;
+    color: var(--texto-suave);
+    padding: 14px 20px;
+    background: rgba(0,0,0,0.025);
+    border-radius: 10px;
+    border: 1px solid rgba(0,0,0,0.05);
 }
-
 .breadcrumb a {
     text-decoration: none;
-    color: #7f8c8d;
+    color: var(--texto-suave);
     font-weight: 500;
-    transition: color 0.3s ease;
+    transition: color 0.2s;
 }
+.breadcrumb a:hover { color: var(--acento); }
+.breadcrumb span { color: var(--texto); font-weight: 600; }
 
-.breadcrumb a:hover {
-    color: #2c3e50;
-    text-decoration: underline;
-}
-
-/* Responsividad mejorada */
-@media (max-width: 992px) {
-    .barra-navegacion {
-        flex-direction: column;
-        gap: 15px;
-    }
-    
-    .menu {
-        gap: 15px;
-    }
-    
-    .logo {
-        font-size: 1.6rem;
-    }
-    
-    .contenido-principal h1 {
-        font-size: 2.5rem;
-    }
-    
-    .lema {
-        font-size: 1.2rem;
-    }
-    
-    .submenu {
-        min-width: 180px;
-    }
-    
-    .grid-recetas {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 25px;
-    }
-    
-    .seccion-recetas h2 {
-        font-size: 2.3rem;
-    }
-}
-
-@media (max-width: 600px) {
-    .contenido-principal {
-        padding: 80px 20px 60px;
-    }
-    
-    .contenido-principal h1 {
-        font-size: 2rem;
-    }
-    
-    .lema {
-        font-size: 1rem;
-    }
-    
-    .grid-recetas {
-        grid-template-columns: 1fr;
-        gap: 20px;
-        padding: 10px;
-    }
-    
-    .seccion-recetas {
-        padding: 60px 20px 40px;
-    }
-    
-    .seccion-recetas h2 {
-        font-size: 2rem;
-    }
-    
-    .breadcrumb {
-        padding: 10px 15px;
-        font-size: 0.85rem;
-    }
-}
-
-@media (max-width: 480px) {
-    .tarjeta-receta img {
-        height: 180px;
-    }
-    
-    .info-receta {
-        padding: 15px 20px;
-    }
-    
-    .info-receta h3 {
-        font-size: 1.1rem;
-    }
-}
-
-/* Estilos para página individual de receta */
+/* =====================
+   PÁGINA DE DETALLE DE RECETA
+   ===================== */
 .contenido-receta {
-    padding: 80px 30px 60px;
-    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    padding: 80px 32px 80px;
+    background: var(--gris-suave);
     min-height: 100vh;
 }
 
 .contenedor-receta {
     max-width: 1200px;
     margin: 0 auto;
-    background-color: white;
-    border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    background: #fff;
+    border-radius: 24px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.08);
     overflow: hidden;
 }
 
 .header-receta {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    min-height: 500px;
+    min-height: 480px;
 }
 
 .imagen-receta {
     overflow: hidden;
     position: relative;
 }
-
 .imagen-receta img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.3s ease;
+    transition: transform 0.4s;
 }
-
-.imagen-receta:hover img {
-    transform: scale(1.05);
-}
+.imagen-receta:hover img { transform: scale(1.04); }
 
 .info-basica {
-    padding: 40px;
+    padding: 44px 48px;
     display: flex;
     flex-direction: column;
-    gap: 25px;
+    gap: 24px;
     overflow-y: auto;
-    max-height: 500px;
+    max-height: 480px;
 }
 
 .info-basica h1 {
-    font-size: 2.5rem;
-    color: #2c3e50;
-    margin: 0;
-    font-weight: 300;
-    letter-spacing: 1px;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: var(--texto);
+    font-weight: 600;
+    line-height: 1.2;
 }
 
 .datos-receta {
     display: flex;
-    gap: 20px;
+    gap: 10px;
     align-items: center;
     flex-wrap: wrap;
 }
@@ -566,92 +753,66 @@ footer {
 .dato {
     display: flex;
     align-items: center;
-    gap: 8px;
-    background-color: #f8f9fa;
-    padding: 10px 15px;
-    border-radius: 25px;
+    gap: 7px;
+    background: var(--gris-suave);
+    padding: 8px 14px;
+    border-radius: 50px;
     font-weight: 500;
-    color: #2c3e50;
+    font-size: 0.88rem;
+    color: var(--texto);
+    border: 1px solid rgba(0,0,0,0.06);
 }
-
-.icono-dato {
-    font-size: 1.2rem;
-}
-
-.btn-favorito-grande {
-    background: none;
-    border: none;
-    font-size: 1.8rem;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    padding: 10px;
-    border-radius: 50%;
-    color: #bdc3c7;
-    margin-left: auto;
-}
-
-.btn-favorito-grande:hover {
-    transform: scale(1.2);
-    color: #e74c3c;
-    background-color: rgba(231, 76, 60, 0.1);
-}
+.icono-dato { font-size: 1rem; }
 
 .descripcion h3,
 .tabla-nutricional h3 {
-    color: #2c3e50;
-    margin-bottom: 15px;
-    font-size: 1.3rem;
-    font-weight: 600;
+    font-family: 'Playfair Display', serif;
+    color: var(--texto);
+    margin-bottom: 12px;
+    font-size: 1.15rem;
 }
-
-.descripcion p {
-    color: #7f8c8d;
-    line-height: 1.6;
-    font-size: 1rem;
-}
+.descripcion p { color: var(--texto-suave); font-size: 0.95rem; line-height: 1.7; }
 
 .valores-nutricionales {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 15px;
+    gap: 10px;
 }
 
 .valor-nutricional {
     text-align: center;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, var(--acento), var(--acento-oscuro));
     color: white;
-    padding: 15px 10px;
+    padding: 14px 8px;
     border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
 }
 
 .valor-nutricional .numero {
     display: block;
-    font-size: 1.5rem;
-    font-weight: bold;
-    margin-bottom: 5px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 3px;
 }
-
-.valor-nutricional .unidad {
-    font-size: 0.9rem;
-    opacity: 0.9;
-}
+.valor-nutricional .unidad { font-size: 0.78rem; opacity: 0.85; }
 
 .contenido-receta-detalle {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 40px;
-    padding: 40px;
+    gap: 48px;
+    padding: 48px;
+    background: #fff;
 }
 
 .ingredientes h2,
 .pasos h2 {
-    color: #2c3e50;
-    margin-bottom: 25px;
-    font-size: 1.8rem;
+    font-family: 'Playfair Display', serif;
+    color: var(--texto);
+    margin-bottom: 24px;
+    font-size: 1.6rem;
     font-weight: 600;
-    border-bottom: 3px solid #3498db;
-    padding-bottom: 10px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--acento);
 }
 
 .lista-ingredientes {
@@ -661,20 +822,20 @@ footer {
 
 .lista-ingredientes li {
     padding: 12px 0;
-    border-bottom: 1px solid #ecf0f1;
-    color: #2c3e50;
-    font-size: 1rem;
+    border-bottom: 1px solid var(--gris-suave);
+    color: var(--texto);
+    font-size: 0.95rem;
     position: relative;
-    padding-left: 25px;
+    padding-left: 22px;
 }
-
 .lista-ingredientes li:before {
     content: "•";
-    color: #3498db;
+    color: var(--acento);
     font-weight: bold;
     position: absolute;
     left: 0;
-    font-size: 1.2rem;
+    font-size: 1.3rem;
+    line-height: 1.4;
 }
 
 .lista-pasos {
@@ -684,22 +845,21 @@ footer {
 }
 
 .lista-pasos li {
-    padding: 15px 0;
-    border-bottom: 1px solid #ecf0f1;
-    color: #2c3e50;
-    font-size: 1rem;
+    padding: 15px 0 15px 52px;
+    border-bottom: 1px solid var(--gris-suave);
+    color: var(--texto);
+    font-size: 0.95rem;
     position: relative;
-    padding-left: 50px;
     counter-increment: step-counter;
-    line-height: 1.6;
+    line-height: 1.65;
 }
 
 .lista-pasos li:before {
     content: counter(step-counter);
     position: absolute;
     left: 0;
-    top: 15px;
-    background: linear-gradient(135deg, #3498db, #2980b9);
+    top: 14px;
+    background: linear-gradient(135deg, var(--acento), var(--acento-oscuro));
     color: white;
     width: 30px;
     height: 30px;
@@ -707,869 +867,526 @@ footer {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-weight: bold;
-    font-size: 0.9rem;
+    font-weight: 700;
+    font-size: 0.85rem;
 }
 
 .consejos {
-    background-color: #f8f9fa;
-    padding: 30px 40px;
-    border-top: 1px solid #ecf0f1;
+    background: var(--crema);
+    padding: 32px 48px;
+    border-top: 1px solid rgba(0,0,0,0.05);
 }
-
 .consejos h3 {
-    color: #2c3e50;
-    margin-bottom: 15px;
-    font-size: 1.3rem;
-    font-weight: 600;
+    font-family: 'Playfair Display', serif;
+    color: var(--texto);
+    margin-bottom: 12px;
+    font-size: 1.15rem;
 }
+.consejos p { color: var(--texto-suave); line-height: 1.7; font-size: 0.95rem; }
 
-.consejos p {
-    color: #7f8c8d;
-    line-height: 1.6;
-    font-size: 1rem;
-}
-
-/* Responsividad para página de receta */
-@media (max-width: 992px) {
-    .header-receta {
-        grid-template-columns: 1fr;
-    }
-    
-    .info-basica {
-        max-height: none;
-        overflow-y: visible;
-    }
-    
-    .contenido-receta-detalle {
-        grid-template-columns: 1fr;
-        gap: 30px;
-        padding: 30px;
-    }
-    
-    .valores-nutricionales {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 600px) {
-    .contenido-receta {
-        padding: 60px 20px 40px;
-    }
-    
-    .info-basica {
-        padding: 25px;
-    }
-    
-    .info-basica h1 {
-        font-size: 2rem;
-    }
-    
-    .datos-receta {
-        gap: 10px;
-    }
-    
-    .dato {
-        padding: 8px 12px;
-        font-size: 0.9rem;
-    }
-    
-    .contenido-receta-detalle {
-        padding: 25px;
-    }
-    
-    .consejos {
-        padding: 25px;
-    }
-    
-    .valores-nutricionales {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* Estilos para página de favoritos */
-.seccion-favoritos {
-    padding: 80px 30px 60px;
-    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-    min-height: 80vh;
-}
-
-.header-favoritos {
-    text-align: center;
-    margin-bottom: 40px;
-}
-
-.header-favoritos h2 {
-    font-size: 2.8rem;
-    color: #2c3e50;
-    font-weight: 300;
-    letter-spacing: 1px;
-    margin-bottom: 15px;
-}
-
-.contador-favoritos {
-    font-size: 1.2rem;
-    color: #7f8c8d;
-    font-weight: 500;
-}
-
-.contador-favoritos span {
-    color: #e74c3c;
-    font-weight: 700;
-    font-size: 1.4rem;
-}
-
-.mensaje-vacio {
-    text-align: center;
-    padding: 80px 20px;
-    max-width: 500px;
-    margin: 0 auto;
-}
-
-.icono-corazon {
-    font-size: 4rem;
-    margin-bottom: 20px;
-    opacity: 0.7;
-}
-
-.mensaje-vacio h3 {
-    font-size: 1.8rem;
-    color: #2c3e50;
-    margin-bottom: 15px;
-    font-weight: 300;
-}
-
-.mensaje-vacio p {
-    color: #7f8c8d;
-    font-size: 1.1rem;
-    line-height: 1.6;
-    margin-bottom: 30px;
-}
-
-.btn-explorar {
-    display: inline-block;
-    background: linear-gradient(135deg, #3498db, #2980b9);
-    color: white;
-    padding: 15px 30px;
-    text-decoration: none;
-    border-radius: 25px;
-    font-weight: 600;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
-}
-
-.btn-explorar:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
-}
-
-.acciones-favoritos {
-    text-align: center;
-    margin-top: 50px;
-}
-
-.btn-limpiar {
-    background: linear-gradient(135deg, #e74c3c, #c0392b);
-    color: white;
-    padding: 12px 25px;
-    border: none;
-    border-radius: 20px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
-    display: none;
-}
-
-.btn-limpiar:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
-}
-
-/* Estilos para botones de favorito activos */
-.btn-favorito.activo {
-    color: #e74c3c;
-    background-color: rgba(231, 76, 60, 0.1);
-    transform: scale(1.1);
-}
-
-.btn-favorito-grande.activo {
-    color: #e74c3c;
-    background-color: rgba(231, 76, 60, 0.1);
-    transform: scale(1.1);
-}
-
-.icono.activo {
-    color: #e74c3c;
-    background-color: rgba(231, 76, 60, 0.1);
-    border-radius: 50%;
-}
-
-/* Responsividad */
-@media (max-width: 600px) {
-    .header-favoritos h2 {
-        font-size: 2.2rem;
-    }
-    
-    .contador-favoritos {
-        font-size: 1rem;
-    }
-    
-    .mensaje-vacio {
-        padding: 60px 15px;
-    }
-    
-    .icono-corazon {
-        font-size: 3rem;
-    }
-    
-    .mensaje-vacio h3 {
-        font-size: 1.5rem;
-    }
-    
-    .mensaje-vacio p {
-        font-size: 1rem;
-    }
-}
-
-/* Estilos para página de consejos */
+/* =====================
+   PÁGINA CONSEJOS
+   ===================== */
 .seccion-consejos {
-    padding: 80px 30px 60px;
-    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    padding: 80px 32px 80px;
+    background: var(--gris-suave);
     min-height: 100vh;
 }
 
 .header-consejos {
     text-align: center;
-    margin-bottom: 50px;
-    max-width: 800px;
+    margin-bottom: 56px;
+    max-width: 700px;
     margin-left: auto;
     margin-right: auto;
 }
 
 .header-consejos h2 {
+    font-family: 'Playfair Display', serif;
     font-size: 2.8rem;
-    color: #2c3e50;
-    font-weight: 300;
-    letter-spacing: 1px;
-    margin-bottom: 15px;
+    color: var(--texto);
+    font-weight: 600;
+    margin-bottom: 12px;
 }
 
 .subtitulo-consejos {
-    font-size: 1.2rem;
-    color: #7f8c8d;
+    font-size: 1.1rem;
+    color: var(--texto-suave);
     font-style: italic;
-    font-weight: 400;
 }
 
-.contenedor-consejos {
-    max-width: 1200px;
-    margin: 0 auto;
-}
+.contenedor-consejos { max-width: 1280px; margin: 0 auto; }
 
 .categorias-consejos {
     display: flex;
     justify-content: center;
-    gap: 15px;
-    margin-bottom: 40px;
+    gap: 10px;
+    margin-bottom: 44px;
     flex-wrap: wrap;
 }
 
 .btn-categoria {
-    background: white;
-    border: 2px solid #ecf0f1;
-    padding: 12px 25px;
-    border-radius: 25px;
+    background: #fff;
+    border: 1.5px solid rgba(0,0,0,0.1);
+    padding: 10px 22px;
+    border-radius: 50px;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all 0.25s;
     font-weight: 500;
-    color: #7f8c8d;
-    font-size: 0.9rem;
+    color: var(--texto-suave);
+    font-size: 0.88rem;
+    font-family: 'DM Sans', sans-serif;
 }
-
-.btn-categoria:hover {
-    border-color: #3498db;
-    color: #3498db;
-    transform: translateY(-2px);
-}
-
+.btn-categoria:hover { border-color: var(--acento); color: var(--acento); }
 .btn-categoria.activo {
-    background: linear-gradient(135deg, #3498db, #2980b9);
-    border-color: #3498db;
-    color: white;
-    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+    background: var(--negro);
+    border-color: var(--negro);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.15);
 }
 
 .grid-consejos {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-    gap: 30px;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
     margin-bottom: 60px;
 }
 
 .tarjeta-consejo {
-    background: white;
-    border-radius: 16px;
-    padding: 30px;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
-    transition: all 0.3s ease;
+    background: #fff;
+    border-radius: var(--radio);
+    padding: 28px;
+    box-shadow: var(--sombra);
+    transition: all 0.3s;
     position: relative;
     overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.05);
 }
-
 .tarjeta-consejo::before {
     content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 4px;
-    background: linear-gradient(135deg, #3498db, #2980b9);
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--acento), var(--acento-claro));
 }
-
 .tarjeta-consejo:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    transform: translateY(-6px);
+    box-shadow: var(--sombra-hover);
 }
 
-.icono-consejo {
-    font-size: 2.5rem;
-    margin-bottom: 20px;
-    text-align: center;
-}
-
+.icono-consejo { font-size: 2.2rem; margin-bottom: 16px; text-align: center; }
 .tarjeta-consejo h3 {
-    color: #2c3e50;
-    margin-bottom: 15px;
-    font-size: 1.3rem;
+    font-family: 'Playfair Display', serif;
+    color: var(--texto);
+    margin-bottom: 12px;
+    font-size: 1.15rem;
     font-weight: 600;
     text-align: center;
 }
-
-.tarjeta-consejo p {
-    color: #7f8c8d;
-    line-height: 1.6;
-    margin-bottom: 20px;
-    text-align: center;
-}
+.tarjeta-consejo p { color: var(--texto-suave); line-height: 1.65; margin-bottom: 18px; text-align: center; font-size: 0.93rem; }
 
 .dificultad {
     display: inline-block;
-    padding: 6px 15px;
-    border-radius: 15px;
-    font-size: 0.8rem;
-    font-weight: 600;
+    padding: 5px 14px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.8px;
     margin: 0 auto;
-    text-align: center;
+    display: block;
+    width: fit-content;
 }
-
-.dificultad.basico {
-    background: linear-gradient(135deg, #2ecc71, #27ae60);
-    color: white;
-}
-
-.dificultad.intermedio {
-    background: linear-gradient(135deg, #f39c12, #e67e22);
-    color: white;
-}
-
-.dificultad.avanzado {
-    background: linear-gradient(135deg, #e74c3c, #c0392b);
-    color: white;
-}
+.dificultad.basico { background: #edf7f0; color: #1e8449; border: 1px solid #a9dfbf; }
+.dificultad.intermedio { background: #fef9e7; color: #b7770d; border: 1px solid #f9e79f; }
+.dificultad.avanzado { background: #fdf2f2; color: #c0392b; border: 1px solid #fadbd8; }
 
 .consejo-destacado {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    border-radius: 20px;
-    padding: 40px;
+    background: var(--negro);
+    color: #fff;
+    border-radius: var(--radio-grande);
+    padding: 48px;
     text-align: center;
-    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
     max-width: 800px;
     margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+}
+.consejo-destacado::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(200,135,58,0.15) 0%, transparent 65%);
+    pointer-events: none;
+}
+.consejo-destacado h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; margin-bottom: 24px; color: var(--acento-claro); position: relative; }
+.consejo-dia { background: rgba(255,255,255,0.06); border-radius: 14px; padding: 28px; border: 1px solid rgba(255,255,255,0.08); position: relative; }
+.consejo-dia h4 { font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 12px; color: #fff; }
+.consejo-dia p { color: rgba(255,255,255,0.7); line-height: 1.7; }
+
+/* =====================
+   FAVORITOS
+   ===================== */
+.seccion-favoritos {
+    padding: 80px 32px 80px;
+    background: var(--gris-suave);
+    min-height: 80vh;
 }
 
-.consejo-destacado h3 {
-    font-size: 1.8rem;
-    margin-bottom: 25px;
+.header-favoritos { text-align: center; margin-bottom: 44px; }
+.header-favoritos h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.6rem;
+    color: var(--texto);
     font-weight: 600;
+    margin-bottom: 12px;
 }
 
-.consejo-dia {
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 15px;
-    padding: 25px;
-    backdrop-filter: blur(10px);
-}
+.contador-favoritos { font-size: 1.1rem; color: var(--texto-suave); font-weight: 500; }
+.contador-favoritos span { color: var(--acento); font-weight: 700; font-size: 1.3rem; }
 
-.consejo-dia h4 {
-    font-size: 1.3rem;
-    margin-bottom: 15px;
+.mensaje-vacio {
+    text-align: center;
+    padding: 80px 20px;
+    max-width: 480px;
+    margin: 0 auto;
+}
+.icono-corazon { font-size: 3.5rem; margin-bottom: 20px; opacity: 0.6; }
+.mensaje-vacio h3 { font-family: 'Playfair Display', serif; font-size: 1.7rem; color: var(--texto); margin-bottom: 14px; font-weight: 600; }
+.mensaje-vacio p { color: var(--texto-suave); font-size: 1rem; line-height: 1.7; margin-bottom: 28px; }
+
+.btn-explorar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--negro);
+    color: white;
+    padding: 14px 28px;
+    text-decoration: none;
+    border-radius: 50px;
     font-weight: 600;
+    transition: all 0.3s;
 }
+.btn-explorar:hover { background: var(--acento); transform: translateY(-2px); }
 
-.consejo-dia p {
-    font-size: 1.1rem;
-    line-height: 1.6;
-    margin: 0;
+.acciones-favoritos { text-align: center; margin-top: 48px; }
+.btn-limpiar {
+    background: transparent;
+    color: #c0392b;
+    padding: 11px 24px;
+    border: 1.5px solid #c0392b;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: 'DM Sans', sans-serif;
+    display: none;
 }
+.btn-limpiar:hover { background: #c0392b; color: #fff; }
 
-/* Animación para el filtrado */
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Responsividad */
-@media (max-width: 768px) {
-    .header-consejos h2 {
-        font-size: 2.2rem;
-    }
-    
-    .categorias-consejos {
-        gap: 10px;
-    }
-    
-    .btn-categoria {
-        padding: 10px 20px;
-        font-size: 0.85rem;
-    }
-    
-    .grid-consejos {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-    
-    .tarjeta-consejo {
-        padding: 25px;
-    }
-    
-    .consejo-destacado {
-        padding: 30px 25px;
-    }
-}
-
-@media (max-width: 480px) {
-    .seccion-consejos {
-        padding: 60px 20px 40px;
-    }
-    
-    .tarjeta-consejo {
-        padding: 20px;
-    }
-    
-    .icono-consejo {
-        font-size: 2rem;
-    }
-    
-    .tarjeta-consejo h3 {
-        font-size: 1.2rem;
-    }
-}
-
-/* Estilos para página de usuario */
+/* =====================
+   PERFIL USUARIO
+   ===================== */
 .seccion-usuario {
-    padding: 80px 30px 60px;
-    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    padding: 80px 32px 80px;
+    background: var(--gris-suave);
     min-height: 100vh;
 }
 
 .contenedor-usuario {
-    max-width: 1000px;
+    max-width: 960px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 40px;
+    gap: 28px;
 }
 
 .perfil-usuario {
-    background: white;
+    background: var(--negro);
     padding: 40px;
-    border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border-radius: var(--radio-grande);
     display: flex;
     align-items: center;
-    gap: 30px;
-}
-
-.avatar-usuario {
+    gap: 32px;
+    color: #fff;
     position: relative;
+    overflow: hidden;
+}
+.perfil-usuario::after {
+    content: '';
+    position: absolute;
+    right: -60px; top: -60px;
+    width: 260px; height: 260px;
+    background: radial-gradient(circle, rgba(200,135,58,0.15) 0%, transparent 65%);
+    pointer-events: none;
 }
 
+.avatar-usuario { position: relative; }
 .avatar-usuario img {
-    width: 150px;
-    height: 150px;
+    width: 130px; height: 130px;
     border-radius: 50%;
     object-fit: cover;
-    border: 4px solid #3498db;
+    border: 3px solid rgba(200,135,58,0.5);
 }
-
 .btn-cambiar-avatar {
     position: absolute;
-    bottom: 10px;
-    right: 10px;
-    background: #3498db;
+    bottom: 4px; right: 4px;
+    background: var(--acento);
     color: white;
     border: none;
-    width: 35px;
-    height: 35px;
+    width: 32px; height: 32px;
     border-radius: 50%;
     cursor: pointer;
-    font-size: 1.2rem;
-    transition: all 0.3s ease;
+    font-size: 1rem;
+    transition: all 0.25s;
+    display: flex; align-items: center; justify-content: center;
 }
+.btn-cambiar-avatar:hover { background: var(--acento-claro); transform: scale(1.1); }
 
-.btn-cambiar-avatar:hover {
-    background: #2980b9;
-    transform: scale(1.1);
-}
-
-.info-usuario h1 {
-    color: #2c3e50;
-    font-size: 2.2rem;
-    margin-bottom: 10px;
-    font-weight: 600;
-}
-
-.info-usuario p {
-    color: #7f8c8d;
-    font-size: 1.1rem;
-    margin-bottom: 8px;
-}
-
-.fecha-registro {
-    font-size: 0.9rem !important;
-    font-style: italic;
-}
+.info-usuario h1 { font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 8px; font-weight: 600; }
+.info-usuario p { color: rgba(255,255,255,0.6); font-size: 0.95rem; margin-bottom: 6px; }
+.fecha-registro { font-size: 0.82rem !important; font-style: italic; }
 
 .estadisticas-usuario {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    gap: 16px;
 }
 
 .stat-card {
-    background: white;
-    padding: 30px;
-    border-radius: 15px;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    background: #fff;
+    padding: 28px;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
     text-align: center;
-    transition: transform 0.3s ease;
+    transition: transform 0.25s;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+.stat-card:hover { transform: translateY(-4px); }
+.stat-numero { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 700; color: var(--acento); margin-bottom: 8px; }
+.stat-titulo { color: var(--texto-suave); font-size: 0.9rem; font-weight: 500; }
+
+.formulario-perfil,
+.preferencias-usuario,
+.acciones-cuenta {
+    background: #fff;
+    padding: 36px;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    border: 1px solid rgba(0,0,0,0.05);
 }
 
-.stat-card:hover {
-    transform: translateY(-5px);
-}
-
-.stat-numero {
-    font-size: 2.5rem;
-    font-weight: bold;
-    color: #3498db;
-    margin-bottom: 10px;
-}
-
-.stat-titulo {
-    color: #7f8c8d;
-    font-size: 1rem;
-    font-weight: 500;
-}
-
-.formulario-perfil {
-    background: white;
-    padding: 40px;
-    border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-}
-
-.formulario-perfil h2 {
-    color: #2c3e50;
-    margin-bottom: 30px;
-    font-size: 1.8rem;
+.formulario-perfil h2,
+.preferencias-usuario h2,
+.acciones-cuenta h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--texto);
+    margin-bottom: 28px;
+    font-size: 1.6rem;
     font-weight: 600;
 }
 
-.campo-formulario {
-    margin-bottom: 25px;
-}
-
+.campo-formulario { margin-bottom: 22px; }
 .campo-formulario label {
     display: block;
-    margin-bottom: 8px;
-    color: #2c3e50;
+    margin-bottom: 7px;
+    color: var(--texto);
     font-weight: 500;
+    font-size: 0.9rem;
 }
-
 .campo-formulario input,
 .campo-formulario textarea {
     width: 100%;
-    padding: 12px 15px;
-    border: 2px solid #ecf0f1;
-    border-radius: 8px;
-    font-size: 1rem;
-    transition: border-color 0.3s ease;
+    padding: 12px 16px;
+    border: 1.5px solid rgba(0,0,0,0.1);
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-family: 'DM Sans', sans-serif;
+    transition: border-color 0.25s;
+    background: var(--gris-suave);
+    color: var(--texto);
 }
-
 .campo-formulario input:focus,
 .campo-formulario textarea:focus {
     outline: none;
-    border-color: #3498db;
+    border-color: var(--acento);
+    background: #fff;
 }
 
-.botones-formulario {
-    display: flex;
-    gap: 15px;
-    margin-top: 30px;
-}
+.botones-formulario { display: flex; gap: 12px; margin-top: 24px; }
 
 .btn-guardar {
-    background: linear-gradient(135deg, #3498db, #2980b9);
+    background: var(--negro);
     color: white;
-    padding: 12px 30px;
+    padding: 12px 28px;
     border: none;
-    border-radius: 8px;
+    border-radius: 50px;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all 0.25s;
+    font-family: 'DM Sans', sans-serif;
 }
-
-.btn-guardar:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
-}
+.btn-guardar:hover { background: var(--acento); transform: translateY(-1px); }
 
 .btn-cancelar {
-    background: #95a5a6;
-    color: white;
-    padding: 12px 30px;
-    border: none;
-    border-radius: 8px;
-    font-weight: 600;
+    background: transparent;
+    color: var(--texto-suave);
+    padding: 12px 28px;
+    border: 1.5px solid rgba(0,0,0,0.12);
+    border-radius: 50px;
+    font-weight: 500;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all 0.25s;
+    font-family: 'DM Sans', sans-serif;
 }
+.btn-cancelar:hover { background: var(--gris-suave); }
 
-.btn-cancelar:hover {
-    background: #7f8c8d;
-}
-
-.preferencias-usuario {
-    background: white;
-    padding: 40px;
-    border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-}
-
-.preferencias-usuario h2 {
-    color: #2c3e50;
-    margin-bottom: 30px;
-    font-size: 1.8rem;
-    font-weight: 600;
-}
-
-.opciones-preferencias {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
+/* Switches */
+.opciones-preferencias { display: flex; flex-direction: column; gap: 18px; }
 .opcion-preferencia {
     display: flex;
     align-items: center;
-    gap: 20px;
-    padding: 15px 0;
-    border-bottom: 1px solid #ecf0f1;
+    gap: 18px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--gris-suave);
 }
-
-.switch {
-    position: relative;
-    display: inline-block;
-    width: 60px;
-    height: 34px;
-}
-
-.switch input {
-    opacity: 0;
-    width: 0;
-    height: 0;
-}
-
+.switch { position: relative; display: inline-block; width: 54px; height: 30px; flex-shrink: 0; }
+.switch input { opacity: 0; width: 0; height: 0; }
 .slider {
-    position: absolute;
-    cursor: pointer;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: #ccc;
-    transition: 0.4s;
-    border-radius: 34px;
+    position: absolute; cursor: pointer; inset: 0;
+    background-color: #ddd; transition: 0.3s; border-radius: 30px;
 }
-
 .slider:before {
-    position: absolute;
-    content: "";
-    height: 26px;
-    width: 26px;
-    left: 4px;
-    bottom: 4px;
-    background-color: white;
-    transition: 0.4s;
-    border-radius: 50%;
+    position: absolute; content: "";
+    height: 22px; width: 22px; left: 4px; bottom: 4px;
+    background-color: white; transition: 0.3s; border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
 }
+input:checked + .slider { background-color: var(--acento); }
+input:checked + .slider:before { transform: translateX(24px); }
+.info-opcion h3 { color: var(--texto); font-size: 1rem; font-weight: 600; margin-bottom: 3px; }
+.info-opcion p { color: var(--texto-suave); font-size: 0.85rem; margin: 0; }
 
-input:checked + .slider {
-    background-color: #3498db;
-}
-
-input:checked + .slider:before {
-    transform: translateX(26px);
-}
-
-.info-opcion h3 {
-    color: #2c3e50;
-    margin-bottom: 5px;
-    font-size: 1.1rem;
-    font-weight: 600;
-}
-
-.info-opcion p {
-    color: #7f8c8d;
-    font-size: 0.9rem;
-    margin: 0;
-}
-
-.acciones-cuenta {
-    background: white;
-    padding: 40px;
-    border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-}
-
-.acciones-cuenta h2 {
-    color: #2c3e50;
-    margin-bottom: 30px;
-    font-size: 1.8rem;
-    font-weight: 600;
-}
-
-.botones-cuenta {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
+.botones-cuenta { display: flex; flex-direction: column; gap: 12px; }
 .botones-cuenta button {
-    padding: 12px 20px;
+    padding: 13px 20px;
     border: none;
-    border-radius: 8px;
+    border-radius: 10px;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all 0.25s;
     text-align: left;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
 }
+.btn-cambiar-password { background: #fef9e7; color: #b7770d; }
+.btn-exportar-datos { background: #edf7f0; color: #1e8449; }
+.btn-eliminar-cuenta { background: #fdf2f2; color: #c0392b; }
+.botones-cuenta button:hover { transform: translateX(4px); filter: brightness(0.95); }
 
-.btn-cambiar-password {
-    background: linear-gradient(135deg, #f39c12, #e67e22);
-    color: white;
-}
-
-.btn-exportar-datos {
-    background: linear-gradient(135deg, #27ae60, #229954);
-    color: white;
-}
-
-.btn-eliminar-cuenta {
-    background: linear-gradient(135deg, #e74c3c, #c0392b);
-    color: white;
-}
-
-.botones-cuenta button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-}
-
-/* Notificaciones */
+/* =====================
+   NOTIFICACIONES
+   ===================== */
 .notificacion {
     position: fixed;
-    top: 20px;
-    right: 20px;
-    padding: 15px 25px;
-    border-radius: 8px;
+    top: 80px; right: 20px;
+    padding: 14px 22px;
+    border-radius: 10px;
     color: white;
     font-weight: 600;
-    z-index: 1000;
+    z-index: 9999;
     opacity: 0;
-    transform: translateX(100%);
+    transform: translateX(110%);
     transition: all 0.3s ease;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    max-width: 320px;
+}
+.notificacion.visible { opacity: 1; transform: translateX(0); }
+.notificacion.success { background: #1e8449; }
+.notificacion.error { background: #c0392b; }
+.notificacion.agregar { background: var(--acento); }
+.notificacion.eliminar { background: #c0392b; }
+
+/* =====================
+   FOOTER
+   ===================== */
+footer {
+    background: var(--negro);
+    color: rgba(255,255,255,0.45);
+    text-align: center;
+    padding: 28px 20px;
+    font-size: 0.85rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
 }
 
-.notificacion.visible {
-    opacity: 1;
-    transform: translateX(0);
+/* =====================
+   ANIMACIONES
+   ===================== */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
-.notificacion.success {
-    background: linear-gradient(135deg, #27ae60, #229954);
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
-.notificacion.error {
-    background: linear-gradient(135deg, #e74c3c, #c0392b);
+/* =====================
+   RESPONSIVIDAD
+   ===================== */
+@media (max-width: 1024px) {
+    .grid-recetas { grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .categorias-grid { grid-template-columns: repeat(2, 1fr); }
+    .header-receta { grid-template-columns: 1fr; }
+    .info-basica { max-height: none; }
+    .contenido-receta-detalle { grid-template-columns: 1fr; gap: 32px; padding: 32px; }
+    .valores-nutricionales { grid-template-columns: repeat(2, 1fr); }
+    .mega-menu { width: 580px; }
 }
 
-/* Responsividad */
 @media (max-width: 768px) {
-    .perfil-usuario {
-        flex-direction: column;
-        text-align: center;
-        padding: 30px;
+    .barra-navegacion {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 12px 20px;
+        gap: 10px;
     }
-    
-    .estadisticas-usuario {
-        grid-template-columns: 1fr;
+    .menu.izquierda, .menu.derecha { flex: unset; }
+    .logo { order: -1; width: 100%; text-align: center; font-size: 1.6rem; }
+    .mega-menu { 
+        width: 95vw;
+        left: 50%;
+        transform: translateX(-50%);
+        grid-template-columns: repeat(2, 1fr);
     }
-    
-    .botones-formulario {
-        flex-direction: column;
-    }
-    
-    .contenedor-usuario {
-        padding: 0 15px;
-    }
+    .dropdown:hover .mega-menu { transform: translateX(-50%) translateY(0); }
+    .grid-recetas { grid-template-columns: 1fr; gap: 18px; }
+    .estadisticas-usuario { grid-template-columns: 1fr; }
+    .hero-stats { gap: 28px; }
+    .hero h1 { font-size: 2.4rem; }
+    .categorias-grid { grid-template-columns: 1fr 1fr; }
+    .contenido-receta { padding: 60px 16px; }
+    .seccion-recetas { padding: 60px 20px; }
+    .seccion-consejos { padding: 60px 20px; }
+    .seccion-favoritos { padding: 60px 20px; }
+    .seccion-usuario { padding: 60px 20px; }
+    .perfil-usuario { flex-direction: column; text-align: center; }
+    .botones-formulario { flex-direction: column; }
 }
 
-/* Notificaciones */
-.notificacion {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    padding: 15px 25px;
-    border-radius: 8px;
-    color: white;
-    font-weight: 600;
-    z-index: 1000;
-    opacity: 0;
-    transform: translateX(100%);
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-}
-
-.notificacion.visible {
-    opacity: 1;
-    transform: translateX(0);
-}
-
-.notificacion.success {
-    background: linear-gradient(135deg, #27ae60, #229954);
-}
-
-.notificacion.error {
-    background: linear-gradient(135deg, #e74c3c, #c0392b);
+@media (max-width: 480px) {
+    .hero-stats { flex-direction: column; gap: 16px; }
+    .hero-botones { flex-direction: column; align-items: center; }
+    .categorias-grid { grid-template-columns: 1fr; }
+    .mega-menu { grid-template-columns: 1fr; }
+    .header-receta { min-height: auto; }
+    .tarjeta-imagen { height: 200px; }
+    .consejos { padding: 24px; }
+    .consejo-destacado { padding: 28px 22px; }
 }
